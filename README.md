@@ -39,6 +39,7 @@ londrina-city-guide/
 - Accessible elements (alt text, labels, ARIA, skip link, keyboard focus, colour contrast)
 - SEO: meta description, keywords and Open Graph tags on every page
 - Google Analytics 4 with a cookie consent banner (analytics only runs after "Accept")
+- Language buttons (EN / PT / ES) in the menu: translate every page into Portuguese or Spanish with vanilla JavaScript; the choice is saved in localStorage
 
 ## Design (Figma)
 

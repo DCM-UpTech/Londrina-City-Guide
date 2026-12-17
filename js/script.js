@@ -25,6 +25,7 @@
    PART 13 - Favourites: show and remove favourites
    PART 14 - Contact: form validation
    PART 15 - Cookie banner (Google Analytics consent)
+   PART 16 - Language buttons (EN / PT / ES)
    ========================================================== */
 
 
@@ -235,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         for (let id in ATTRACTIONS) {
             const place = ATTRACTIONS[id];
-            const text = simplify(place.name + ' ' + place.category);
+            const text = simplify(inAllLanguages(place.name) + ' ' + inAllLanguages(place.category));
 
             if (text.includes(searchText) && found < 5) {
 
@@ -491,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Get the category and the text of each card
             const category = card.getAttribute('data-category');
-            const text = simplify(card.textContent);
+            const text = simplify(card.textContent + ' ' + englishTextOf(card));
 
             // Check the category and the search text
             const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
@@ -1240,6 +1241,580 @@ document.addEventListener('DOMContentLoaded', () => {
         settingsButton.textContent = 'Cookie settings';
         settingsButton.addEventListener('click', showBanner);
         copyright.appendChild(settingsButton);
+    }
+
+});
+
+/* ----------------------------------------------------------
+   PART 16 - LANGUAGE BUTTONS (EN / PT / ES)
+   The website is written in English. The EN, PT and ES
+   buttons in the menu translate every text on the page,
+   using the list of translations below (no libraries).
+   The choice is saved in localStorage, so the next page
+   opens in the same language.
+   ---------------------------------------------------------- */
+
+// Each English text with its Portuguese (Brazil) and Spanish translation
+const TRANSLATIONS = {
+    "Londrina City Guide | Home": ["Londrina City Guide | Início", "Londrina City Guide | Inicio"],
+    "Attractions | Londrina City Guide": ["Atrações | Londrina City Guide", "Atracciones | Londrina City Guide"],
+    "Favourites | Londrina City Guide": ["Favoritos | Londrina City Guide", "Favoritos | Londrina City Guide"],
+    "About Londrina | City Guide": ["Sobre Londrina | City Guide", "Sobre Londrina | City Guide"],
+    "Contact & Visitor Enquiries | Londrina City Guide": ["Contato e dúvidas de visitantes | Londrina City Guide", "Contacto y consultas de visitantes | Londrina City Guide"],
+    "Skip to main content": ["Pular para o conteúdo principal", "Saltar al contenido principal"],
+    "Toggle menu": ["Abrir ou fechar o menu", "Abrir o cerrar el menú"],
+    "Home": ["Início", "Inicio"],
+    "Attractions": ["Atrações", "Atracciones"],
+    "Favourites": ["Favoritos", "Favoritos"],
+    "About": ["Sobre", "Sobre"],
+    "Contact": ["Contato", "Contacto"],
+    "Language": ["Idioma", "Idioma"],
+    "SOUTHERN BRAZIL • PARANÁ": ["SUL DO BRASIL • PARANÁ", "SUR DE BRASIL • PARANÁ"],
+    "Discover Londrina": ["Descubra Londrina", "Descubre Londrina"],
+    "Your complete guide to the Coffee City: lakes, parks, modernist landmarks and great food in the north of Paraná.": ["Seu guia completo da Cidade do Café: lagos, parques, marcos modernistas e ótima comida no norte do Paraná.", "Tu guía completa de la Ciudad del Café: lagos, parques, monumentos modernistas y buena comida en el norte de Paraná."],
+    "Search attractions": ["Buscar atrações", "Buscar atracciones"],
+    "Search attractions…": ["Buscar atrações…", "Buscar atracciones…"],
+    "Search attractions...": ["Buscar atrações...", "Buscar atracciones..."],
+    "Slideshow photos": ["Fotos da apresentação", "Fotos de la presentación"],
+    "❚❚ Pause": ["❚❚ Pausar", "❚❚ Pausar"],
+    "▶ Play": ["▶ Continuar", "▶ Reanudar"],
+    "Igapó Lake at sunset": ["Lago Igapó ao pôr do sol", "Lago Igapó al atardecer"],
+    "Lago Igapó at sunset": ["Lago Igapó ao pôr do sol", "Lago Igapó al atardecer"],
+    "Igapó Lake and its dam from above": ["Lago Igapó e sua barragem vistos de cima", "Lago Igapó y su presa vistos desde arriba"],
+    "Historical Museum in the old railway station": ["Museu Histórico na antiga estação ferroviária", "Museo Histórico en la antigua estación de tren"],
+    "Zerão amphitheatre": ["Anfiteatro do Zerão", "Anfiteatro del Zerão"],
+    "No attractions found": ["Nenhuma atração encontrada", "No se encontraron atracciones"],
+    "Why Visit Londrina": ["Por que visitar Londrina", "Por qué visitar Londrina"],
+    "Four things that make the Coffee City different from other Brazilian cities.": ["Quatro coisas que tornam a Cidade do Café diferente de outras cidades brasileiras.", "Cuatro cosas que hacen que la Ciudad del Café sea distinta de otras ciudades brasileñas."],
+    "Built on coffee": ["Construída pelo café", "Construida con café"],
+    "Fertile red soil once made it the “World Coffee Capital”.": ["A terra roxa e fértil já a fez a “Capital Mundial do Café”.", "Su fértil tierra roja la convirtió en la “Capital Mundial del Café”."],
+    "A lake in the city": ["Um lago na cidade", "Un lago en la ciudad"],
+    "Igapó Lake is perfect for walks, bikes and sunsets.": ["O Lago Igapó é perfeito para caminhadas, bicicleta e pôr do sol.", "El Lago Igapó es perfecto para pasear, ir en bici y ver el atardecer."],
+    "British roots": ["Raízes britânicas", "Raíces británicas"],
+    "“Londrina” means little London, and it shows in the red phone boxes.": ["“Londrina” significa pequena Londres, e isso aparece nas cabines telefônicas vermelhas.", "“Londrina” significa pequeña Londres, y se nota en las cabinas telefónicas rojas."],
+    "Forest in town": ["Floresta na cidade", "Bosque en la ciudad"],
+    "Arthur Thomas Park and the Botanical Garden protect Atlantic Forest.": ["O Parque Arthur Thomas e o Jardim Botânico protegem a Mata Atlântica.", "El Parque Arthur Thomas y el Jardín Botánico protegen la Mata Atlántica."],
+    "Featured Attractions": ["Atrações em destaque", "Atracciones destacadas"],
+    "Six of Londrina's best-loved places. Select one to see its details, tips and the map.": ["Seis dos lugares mais queridos de Londrina. Escolha um para ver detalhes, dicas e o mapa.", "Seis de los lugares más queridos de Londrina. Elige uno para ver sus detalles, consejos y el mapa."],
+    "Londrina's skyline reflected in Igapó Lake at sunset": ["Os prédios de Londrina refletidos no Lago Igapó ao pôr do sol", "Los edificios de Londrina reflejados en el Lago Igapó al atardecer"],
+    "Londrina's skyline reflected in Lago Igapó at sunset": ["Os prédios de Londrina refletidos no Lago Igapó ao pôr do sol", "Los edificios de Londrina reflejados en el Lago Igapó al atardecer"],
+    "Parks": ["Parques", "Parques"],
+    "Igapó Lake": ["Lago Igapó", "Lago Igapó"],
+    "The city's most famous landmark. Ideal for walking, cycling and watching the sunset with the skyline reflected on the water.": ["O cartão-postal mais famoso da cidade. Ideal para caminhar, pedalar e ver o pôr do sol com os prédios refletidos na água.", "El lugar más famoso de la ciudad. Ideal para caminar, ir en bici y ver el atardecer con los edificios reflejados en el agua."],
+    "View Details": ["Ver detalhes", "Ver detalles"],
+    "Hide Details": ["Ocultar detalhes", "Ocultar detalles"],
+    "Aerial view of the Metropolitan Cathedral with its tall stained-glass front and pointed roof": ["Vista aérea da Catedral Metropolitana, com sua alta fachada de vitrais e telhado pontiagudo", "Vista aérea de la Catedral Metropolitana, con su alta fachada de vitrales y su tejado en punta"],
+    "Landmark": ["Marco", "Monumento"],
+    "Metropolitan Cathedral": ["Catedral Metropolitana", "Catedral Metropolitana"],
+    "Modern architectural landmark in the city centre, dedicated to the Sacred Heart of Jesus, with striking stained glass.": ["Marco da arquitetura moderna no centro da cidade, dedicado ao Sagrado Coração de Jesus, com vitrais impressionantes.", "Monumento de arquitectura moderna en el centro, dedicado al Sagrado Corazón de Jesús, con impresionantes vitrales."],
+    "The old railway station building, with steep tiled roofs, that houses the Historical Museum": ["O prédio da antiga estação ferroviária, com telhados íngremes, onde fica o Museu Histórico", "El edificio de la antigua estación de tren, con tejados empinados, donde está el Museo Histórico"],
+    "Culture": ["Cultura", "Cultura"],
+    "Historical Museum of Londrina": ["Museu Histórico de Londrina", "Museo Histórico de Londrina"],
+    "Located in the old railway station. Learn about the colonisation and the coffee era that shaped the city.": ["Fica na antiga estação ferroviária. Conheça a colonização e a era do café que formaram a cidade.", "Está en la antigua estación de tren. Conoce la colonización y la época del café que formaron la ciudad."],
+    "Calm lake surrounded by Atlantic Forest in Arthur Thomas Park": ["Lago tranquilo cercado pela Mata Atlântica no Parque Arthur Thomas", "Lago tranquilo rodeado de Mata Atlántica en el Parque Arthur Thomas"],
+    "Arthur Thomas Park": ["Parque Arthur Thomas", "Parque Arthur Thomas"],
+    "The green heart of Londrina – 85 hectares of Atlantic Forest with trails, wildlife and leisure areas.": ["O coração verde de Londrina – 85 hectares de Mata Atlântica com trilhas, fauna e áreas de lazer.", "El corazón verde de Londrina: 85 hectáreas de Mata Atlántica con senderos, fauna y zonas de ocio."],
+    "Strassberg German Delights, a German-style building with painted murals on its front": ["Strassberg Delícias Alemãs, um prédio em estilo alemão com murais pintados na fachada", "Strassberg Delicias Alemanas, un edificio de estilo alemán con murales pintados en la fachada"],
+    "Food": ["Gastronomia", "Gastronomía"],
+    "Strassberg German Delights": ["Strassberg Delícias Alemãs", "Strassberg Delicias Alemanas"],
+    "German-style café and restaurant known for its cakes, apple strudel and traditional German dishes.": ["Café e restaurante em estilo alemão, conhecido pelas tortas, pelo strudel de maçã e por pratos alemães tradicionais.", "Café y restaurante de estilo alemán, conocido por sus tartas, su strudel de manzana y sus platos alemanes tradicionales."],
+    "German-style cafe and restaurant known for its cakes, apple strudel and traditional German dishes.": ["Café e restaurante em estilo alemão, conhecido pelas tortas, pelo strudel de maçã e por pratos alemães tradicionais.", "Café y restaurante de estilo alemán, conocido por sus tartas, su strudel de manzana y sus platos alemanes tradicionales."],
+    "Entrance of Catuaí Shopping with palm trees and tropical gardens": ["Entrada do Catuaí Shopping com palmeiras e jardins tropicais", "Entrada del Catuaí Shopping con palmeras y jardines tropicales"],
+    "Shopping": ["Compras", "Compras"],
+    "One of the city's best-known shopping malls, with a wide range of shops, restaurants and leisure options.": ["Um dos shoppings mais conhecidos da cidade, com muitas lojas, restaurantes e opções de lazer.", "Uno de los centros comerciales más conocidos de la ciudad, con muchas tiendas, restaurantes y opciones de ocio."],
+    "See all attractions": ["Ver todas as atrações", "Ver todas las atracciones"],
+    "Plan Your Trip": ["Planeje sua viagem", "Planifica tu viaje"],
+    "Useful official links for getting to Londrina, getting around and finding somewhere to stay.": ["Links oficiais úteis para chegar a Londrina, se locomover e encontrar onde ficar.", "Enlaces oficiales útiles para llegar a Londrina, moverse por la ciudad y encontrar alojamiento."],
+    "Airport": ["Aeroporto", "Aeropuerto"],
+    "Londrina–Governador José Richa Airport (LDB) is about 3 km from the city centre, with domestic flights to São Paulo, Campinas and Curitiba.": ["O Aeroporto de Londrina–Governador José Richa (LDB) fica a cerca de 3 km do centro, com voos nacionais para São Paulo, Campinas e Curitiba.", "El Aeropuerto de Londrina–Governador José Richa (LDB) está a unos 3 km del centro, con vuelos nacionales a São Paulo, Campinas y Curitiba."],
+    "Airport operator website": ["Site da administradora do aeroporto", "Web del operador del aeropuerto"],
+    "(new tab)": ["(nova aba)", "(nueva pestaña)"],
+    "Airport on Google Maps": ["Aeroporto no Google Maps", "Aeropuerto en Google Maps"],
+    "Where to Stay": ["Onde ficar", "Dónde alojarse"],
+    "The Centro is close to the cathedral and museums. Gleba Palhano puts you near Lago Igapó, the big shopping malls and many restaurants.": ["O Centro fica perto da catedral e dos museus. A Gleba Palhano deixa você perto do Lago Igapó, dos grandes shoppings e de muitos restaurantes.", "El Centro está cerca de la catedral y los museos. Gleba Palhano te deja cerca del Lago Igapó, los grandes centros comerciales y muchos restaurantes."],
+    "Hotels in the centre": ["Hotéis no centro", "Hoteles en el centro"],
+    "(Google Maps, new tab)": ["(Google Maps, nova aba)", "(Google Maps, nueva pestaña)"],
+    "Hotels in Gleba Palhano": ["Hotéis na Gleba Palhano", "Hoteles en Gleba Palhano"],
+    "Public Transport": ["Transporte público", "Transporte público"],
+    "CMTU manages the city's buses. Routes, timetables and real-time arrivals are on the MOV Londrina website and app.": ["A CMTU administra os ônibus da cidade. Linhas, horários e chegadas em tempo real estão no site e no app MOV Londrina.", "La CMTU gestiona los autobuses de la ciudad. Rutas, horarios y llegadas en tiempo real están en la web y la app MOV Londrina."],
+    "CMTU (official)": ["CMTU (oficial)", "CMTU (oficial)"],
+    "MOV: routes and timetables": ["MOV: linhas e horários", "MOV: rutas y horarios"],
+    "Tourism Information": ["Informações turísticas", "Información turística"],
+    "The City Council's website lists events and public services. Paraná's state tourism site covers trips beyond Londrina.": ["O site da Prefeitura lista eventos e serviços públicos. O site de turismo do Paraná cobre passeios além de Londrina.", "La web del Ayuntamiento muestra eventos y servicios públicos. La web de turismo de Paraná cubre viajes fuera de Londrina."],
+    "Londrina City Council (official)": ["Prefeitura de Londrina (oficial)", "Ayuntamiento de Londrina (oficial)"],
+    "Viaje Paraná (state tourism)": ["Viaje Paraná (turismo estadual)", "Viaje Paraná (turismo del estado)"],
+    "An independent visitor guide to Londrina, the Coffee City of northern Paraná.": ["Um guia independente para visitantes de Londrina, a Cidade do Café do norte do Paraná.", "Una guía independiente para visitantes de Londrina, la Ciudad del Café del norte de Paraná."],
+    "Contact Us": ["Fale conosco", "Contáctanos"],
+    "Email:": ["E-mail:", "Correo:"],
+    "Phone:": ["Telefone:", "Teléfono:"],
+    "Address: Av. Higienópolis, 100 – Centro, Londrina – PR, Brazil": ["Endereço: Av. Higienópolis, 100 – Centro, Londrina – PR, Brasil", "Dirección: Av. Higienópolis, 100 – Centro, Londrina – PR, Brasil"],
+    "Social media": ["Redes sociais", "Redes sociales"],
+    "Contact details are fictional (student project).": ["Os dados de contato são fictícios (projeto de estudante).", "Los datos de contacto son ficticios (proyecto de estudiante)."],
+    "Useful Links": ["Links úteis", "Enlaces útiles"],
+    "Airport (LDB)": ["Aeroporto (LDB)", "Aeropuerto (LDB)"],
+    "Hotels in Londrina": ["Hotéis em Londrina", "Hoteles en Londrina"],
+    "Public transport (CMTU)": ["Transporte público (CMTU)", "Transporte público (CMTU)"],
+    "Londrina City Council": ["Prefeitura de Londrina", "Ayuntamiento de Londrina"],
+    "Quick Links": ["Acesso rápido", "Accesos rápidos"],
+    "All attractions": ["Todas as atrações", "Todas las atracciones"],
+    "My favourites": ["Meus favoritos", "Mis favoritos"],
+    "About Londrina": ["Sobre Londrina", "Sobre Londrina"],
+    "Send an enquiry": ["Enviar uma mensagem", "Enviar una consulta"],
+    "Image credits": ["Créditos das imagens", "Créditos de las imágenes"],
+    "© 2026 Londrina City Guide. All rights reserved.": ["© 2026 Londrina City Guide. Todos os direitos reservados.", "© 2026 Londrina City Guide. Todos los derechos reservados."],
+    "Cookie settings": ["Configurar cookies", "Configurar cookies"],
+    "Cookie consent": ["Consentimento de cookies", "Consentimiento de cookies"],
+    "We use Google Analytics cookies to see which pages visitors use, so we can improve this guide. Do you accept analytics cookies?": ["Usamos cookies do Google Analytics para ver quais páginas os visitantes usam e assim melhorar este guia. Você aceita os cookies de análise?", "Usamos cookies de Google Analytics para ver qué páginas usan los visitantes y así mejorar esta guía. ¿Aceptas las cookies de análisis?"],
+    "Decline": ["Recusar", "Rechazar"],
+    "Accept": ["Aceitar", "Aceptar"],
+    "Attractions in Londrina": ["Atrações em Londrina", "Atracciones en Londrina"],
+    "Discover the best places to visit in the Coffee City.": ["Descubra os melhores lugares para visitar na Cidade do Café.", "Descubre los mejores lugares para visitar en la Ciudad del Café."],
+    "All": ["Todas", "Todas"],
+    "No attractions match your search.": ["Nenhuma atração corresponde à sua busca.", "Ninguna atracción coincide con tu búsqueda."],
+    "Centre / Gleba Palhano": ["Centro / Gleba Palhano", "Centro / Gleba Palhano"],
+    "Map": ["Mapa", "Mapa"],
+    "Add to Favourites": ["Adicionar aos favoritos", "Añadir a favoritos"],
+    "✓ Saved": ["✓ Salvo", "✓ Guardado"],
+    "Remove": ["Remover", "Quitar"],
+    "Opening hours:": ["Horário:", "Horario:"],
+    "Open daily, best at sunrise and sunset.": ["Aberto todos os dias; melhor ao nascer e ao pôr do sol.", "Abierto todos los días; mejor al amanecer y al atardecer."],
+    "Tip:": ["Dica:", "Consejo:"],
+    "Rent a pedal boat or cycle the full length of the lake.": ["Alugue um pedalinho ou pedale por toda a extensão do lago.", "Alquila un hidropedal o recorre en bici todo el lago."],
+    "City Centre": ["Centro", "Centro"],
+    "Daily for visits and masses.": ["Todos os dias, para visitas e missas.", "Todos los días, para visitas y misas."],
+    "Best photographed from the nearby squares in the morning light.": ["Fica melhor nas fotos tiradas das praças próximas, com a luz da manhã.", "Sale mejor en fotos tomadas desde las plazas cercanas, con la luz de la mañana."],
+    "Aerial view of the Zerão open-air amphitheatre surrounded by trees and city buildings": ["Vista aérea do anfiteatro ao ar livre do Zerão, cercado por árvores e prédios", "Vista aérea del anfiteatro al aire libre del Zerão, rodeado de árboles y edificios"],
+    "Zerão - Recreation and Leisure Area Luigi Borghesi": ["Zerão - Área de Recreação e Lazer Luigi Borghesi", "Zerão - Área de Recreación y Ocio Luigi Borghesi"],
+    "Open-air amphitheatre and leisure area, used for concerts, events and weekend walks.": ["Anfiteatro ao ar livre e área de lazer, usado para shows, eventos e passeios de fim de semana.", "Anfiteatro al aire libre y zona de ocio, usado para conciertos, eventos y paseos de fin de semana."],
+    "What to expect:": ["O que esperar:", "Qué esperar:"],
+    "Tiered seating facing a white shell-shaped stage, surrounded by trees.": ["Arquibancadas de frente para um palco branco em forma de concha, cercadas por árvores.", "Gradas frente a un escenario blanco en forma de concha, rodeadas de árboles."],
+    "Check the city's events calendar for shows.": ["Confira a agenda de eventos da cidade para ver os shows.", "Consulta la agenda de eventos de la ciudad para ver los espectáculos."],
+    "City Centre (old station)": ["Centro (antiga estação)", "Centro (antigua estación)"],
+    "Full name:": ["Nome completo:", "Nombre completo:"],
+    "Historic Museum of Londrina Padre Carlos Weiss.": ["Museu Histórico de Londrina Padre Carlos Weiss.", "Museo Histórico de Londrina Padre Carlos Weiss."],
+    "Focus:": ["Foco:", "Enfoque:"],
+    "Coffee history, colonisation and local heritage.": ["História do café, colonização e patrimônio local.", "Historia del café, colonización y patrimonio local."],
+    "Check current opening times as the museum has undergone renovations.": ["Confira o horário atual, pois o museu passou por reformas.", "Consulta el horario actual, ya que el museo ha estado en obras."],
+    "Front of the Art Museum of Londrina": ["Fachada do Museu de Arte de Londrina", "Fachada del Museo de Arte de Londrina"],
+    "Art Museum of Londrina": ["Museu de Arte de Londrina", "Museo de Arte de Londrina"],
+    "Housed in the city's former bus station, a modernist building designed by architect Vilanova Artigas and listed as national heritage.": ["Fica na antiga rodoviária da cidade, um prédio modernista projetado pelo arquiteto Vilanova Artigas e tombado como patrimônio nacional.", "Está en la antigua estación de autobuses, un edificio modernista diseñado por el arquitecto Vilanova Artigas y declarado patrimonio nacional."],
+    "City Centre (Rua Sergipe)": ["Centro (Rua Sergipe)", "Centro (Rua Sergipe)"],
+    "Entry:": ["Entrada:", "Entrada:"],
+    "Free.": ["Gratuita.", "Gratuita."],
+    "Check opening times before visiting, as the museum has closed temporarily in the past.": ["Confira o horário antes de ir, pois o museu já fechou temporariamente no passado.", "Consulta el horario antes de ir, ya que el museo ha cerrado temporalmente en el pasado."],
+    "South Zone": ["Zona Sul", "Zona Sur"],
+    "Highlights:": ["Destaques:", "Lo mejor:"],
+    "Trails, a forest lake and birdwatching.": ["Trilhas, um lago na mata e observação de aves.", "Senderos, un lago en el bosque y observación de aves."],
+    "Perfect for a morning walk or picnic.": ["Perfeito para uma caminhada de manhã ou um piquenique.", "Perfecto para un paseo por la mañana o un pícnic."],
+    "Stone entrance gate of Parque Arthur Thomas with its armadillo mascot statue": ["Portão de pedra na entrada do Parque Arthur Thomas, com a estátua do tatu mascote", "Puerta de piedra en la entrada del Parque Arthur Thomas, con la estatua del armadillo mascota"],
+    "Aerial view of the Botanical Garden's curved lakes, lawns and visitor building": ["Vista aérea dos lagos curvos, gramados e prédio de visitantes do Jardim Botânico", "Vista aérea de los lagos curvos, el césped y el edificio de visitantes del Jardín Botánico"],
+    "Londrina Botanical Garden": ["Jardim Botânico de Londrina", "Jardín Botánico de Londrina"],
+    "A large conservation and leisure area with lakes, trails, themed gardens and native Atlantic Forest.": ["Uma grande área de preservação e lazer com lagos, trilhas, jardins temáticos e Mata Atlântica nativa.", "Una gran zona de conservación y ocio con lagos, senderos, jardines temáticos y Mata Atlántica nativa."],
+    "North Zone": ["Zona Norte", "Zona Norte"],
+    "Opening:": ["Funcionamento:", "Apertura:"],
+    "Tuesday to Sunday, free entry.": ["De terça a domingo, entrada gratuita.", "De martes a domingo, entrada gratuita."],
+    "Ideal for photography and family outings.": ["Ideal para fotografia e passeios em família.", "Ideal para la fotografía y las salidas en familia."],
+    "Strassberg café, a German-style building with painted murals on its front": ["Café Strassberg, um prédio em estilo alemão com murais pintados na fachada", "Café Strassberg, un edificio de estilo alemán con murales pintados en la fachada"],
+    "Alpine-style building, garden seating and German décor.": ["Prédio em estilo alpino, mesas no jardim e decoração alemã.", "Edificio de estilo alpino, mesas en el jardín y decoración alemana."],
+    "Try a slice of German cake with coffee in the afternoon.": ["Prove uma fatia de torta alemã com café à tarde.", "Prueba un trozo de tarta alemana con café por la tarde."],
+    "O Casarão Restaurant, a brick building with arched windows at dusk": ["Restaurante O Casarão, um prédio de tijolos com janelas em arco ao entardecer", "Restaurante O Casarão, un edificio de ladrillo con ventanas en arco al anochecer"],
+    "O Casarão Restaurant": ["Restaurante O Casarão", "Restaurante O Casarão"],
+    "A traditional, family-friendly restaurant with a varied Brazilian menu, from pizza and pasta to grilled meats and a buffet.": ["Um restaurante tradicional e familiar, com cardápio brasileiro variado: de pizza e massas a carnes grelhadas e bufê.", "Un restaurante tradicional y familiar, con un menú brasileño variado: desde pizza y pasta hasta carnes a la parrilla y bufé."],
+    "Good for:": ["Bom para:", "Ideal para:"],
+    "Family lunches and group dinners.": ["Almoços em família e jantares em grupo.", "Comidas en familia y cenas en grupo."],
+    "Open-air rooftop terrace with palm trees, wooden tables and colourful sofas": ["Terraço ao ar livre no alto do prédio, com palmeiras, mesas de madeira e sofás coloridos", "Terraza al aire libre en la azotea, con palmeras, mesas de madera y sofás de colores"],
+    "Boussolé Rooftop Restaurant": ["Restaurante Boussolé Rooftop", "Restaurante Boussolé Rooftop"],
+    "Rooftop restaurant with an Italian-inspired menu, cocktails and an open-air terrace, ideal for sunset dinners.": ["Restaurante no alto de um prédio, com cardápio de inspiração italiana, drinques e terraço ao ar livre, ideal para jantar ao pôr do sol.", "Restaurante en una azotea, con menú de inspiración italiana, cócteles y terraza al aire libre, ideal para cenar al atardecer."],
+    "Book ahead for a table at sunset.": ["Reserve antes para conseguir mesa ao pôr do sol.", "Reserva con antelación para tener mesa al atardecer."],
+    "A good option on rainy or very hot days.": ["Uma boa opção em dias de chuva ou de muito calor.", "Una buena opción en días de lluvia o de mucho calor."],
+    "Boulevard Londrina Shopping at night, its façade painted in red, white and blue stripes": ["Boulevard Londrina Shopping à noite, com a fachada pintada em listras vermelhas, brancas e azuis", "Boulevard Londrina Shopping de noche, con la fachada pintada a rayas rojas, blancas y azules"],
+    "Modern shopping centre whose façade echoes the British flag, a nod to the name Londrina, “little London”.": ["Shopping moderno cuja fachada lembra a bandeira britânica, uma referência ao nome Londrina, “pequena Londres”.", "Centro comercial moderno cuya fachada recuerda la bandera británica, un guiño al nombre Londrina, “pequeña Londres”."],
+    "Visit at night to see the façade lit up.": ["Visite à noite para ver a fachada iluminada.", "Visítalo de noche para ver la fachada iluminada."],
+    "Aurora Shopping, a modern stone and glass building with lines of yellow light": ["Aurora Shopping, um prédio moderno de pedra e vidro com linhas de luz amarela", "Aurora Shopping, un edificio moderno de piedra y cristal con líneas de luz amarilla"],
+    "Modern ten-floor mall in Gleba Palhano with around 150 shops, restaurants and services.": ["Shopping moderno de dez andares na Gleba Palhano, com cerca de 150 lojas, restaurantes e serviços.", "Centro comercial moderno de diez plantas en Gleba Palhano, con unas 150 tiendas, restaurantes y servicios."],
+    "Combine it with a walk around nearby Lago Igapó.": ["Combine com uma caminhada no Lago Igapó, que fica perto.", "Combínalo con un paseo por el cercano Lago Igapó."],
+    "Tree-lined pedestrian street on Avenida Paraná with benches, bike racks and shops": ["Rua de pedestres arborizada na Avenida Paraná, com bancos, bicicletários e lojas", "Calle peatonal con árboles en la Avenida Paraná, con bancos, aparcabicis y tiendas"],
+    "Calçadão (Londrina High Street)": ["Calçadão de Londrina", "Calçadão (calle comercial de Londrina)"],
+    "The main pedestrian shopping area in the city centre, famous for its red London-style telephone boxes.": ["A principal área de compras para pedestres do centro, famosa pelas cabines telefônicas vermelhas no estilo de Londres.", "La principal zona comercial peatonal del centro, famosa por sus cabinas telefónicas rojas al estilo de Londres."],
+    "City Centre (Avenida Paraná)": ["Centro (Avenida Paraná)", "Centro (Avenida Paraná)"],
+    "Shops, cafés, street life and photo opportunities with the red phone boxes.": ["Lojas, cafés, movimento de rua e boas fotos com as cabines telefônicas vermelhas.", "Tiendas, cafés, ambiente callejero y buenas fotos con las cabinas telefónicas rojas."],
+    "Find Them on the Map": ["Encontre no mapa", "Encuéntralas en el mapa"],
+    "Choose an attraction, or press \"Map\" on any card above, to see where it is in Londrina.": ["Escolha uma atração, ou clique em \"Mapa\" em qualquer card acima, para ver onde ela fica em Londrina.", "Elige una atracción, o pulsa \"Mapa\" en cualquier tarjeta de arriba, para ver dónde está en Londrina."],
+    "Show on the map": ["Mostrar no mapa", "Mostrar en el mapa"],
+    "All of Londrina": ["Toda Londrina", "Toda Londrina"],
+    "Restaurante O Casarão": ["Restaurante O Casarão", "Restaurante O Casarão"],
+    "Calçadão (Pedestrian Street)": ["Calçadão (rua de pedestres)", "Calçadão (calle peatonal)"],
+    "Google Map of Londrina": ["Mapa do Google de Londrina", "Mapa de Google de Londrina"],
+    "My Favourites": ["Meus favoritos", "Mis favoritos"],
+    "You have": ["Você tem", "Tienes"],
+    "saved attractions.": ["atrações salvas.", "atracciones guardadas."],
+    "No favourites yet. Visit the": ["Ainda não há favoritos. Visite a página de", "Aún no hay favoritos. Visita la página de"],
+    "page to add some.": ["para adicionar alguns.", "para añadir algunos."],
+    "Saved attractions": ["Atrações salvas", "Atracciones guardadas"],
+    "What Makes Londrina Distinctive": ["O que torna Londrina única", "Qué hace única a Londrina"],
+    "Founded in 1934 in the north of Paraná, Londrina grew from a planned frontier town into one of southern Brazil's largest inland cities, known for coffee, green spaces and modern architecture.": ["Fundada em 1934 no norte do Paraná, Londrina passou de cidade planejada de fronteira a uma das maiores cidades do interior do Sul do Brasil, conhecida pelo café, pelas áreas verdes e pela arquitetura moderna.", "Fundada en 1934 en el norte de Paraná, Londrina pasó de ser una ciudad planificada de frontera a una de las mayores ciudades del interior del sur de Brasil, conocida por el café, las zonas verdes y la arquitectura moderna."],
+    "Londrina's high-rise skyline reflected in a lake surrounded by trees": ["Os prédios altos de Londrina refletidos em um lago cercado por árvores", "Los edificios altos de Londrina reflejados en un lago rodeado de árboles"],
+    "Aerial view of the modern skyscrapers in Londrina, Brazil, under clear blue skies.": ["Vista aérea dos arranha-céus modernos de Londrina, Brasil, sob um céu azul limpo.", "Vista aérea de los rascacielos modernos de Londrina, Brasil, bajo un cielo azul despejado."],
+    "A Planned City with British Roots": ["Uma cidade planejada com raízes britânicas", "Una ciudad planificada con raíces británicas"],
+    "Londrina was laid out by the British-funded Companhia de Terras Norte do Paraná. Its name means “little London”, a link still echoed by the red telephone boxes on the Calçadão.": ["Londrina foi planejada pela Companhia de Terras Norte do Paraná, financiada por britânicos. O nome significa “pequena Londres”, ligação que ainda aparece nas cabines telefônicas vermelhas do Calçadão.", "Londrina fue trazada por la Companhia de Terras Norte do Paraná, financiada por británicos. Su nombre significa “pequeña Londres”, un vínculo que aún recuerdan las cabinas telefónicas rojas del Calçadão."],
+    "The Coffee Capital": ["A Capital do Café", "La Capital del Café"],
+    "The region's fertile red soil (": ["A terra roxa e fértil da região (", "La fértil tierra roja de la región ("],
+    ") attracted coffee planters, and by the 1940s Londrina was known as the “World Coffee Capital”.": [") atraiu os cafeicultores, e nos anos 1940 Londrina já era conhecida como a “Capital Mundial do Café”.", ") atrajo a los cafeteros, y en los años 40 Londrina ya era conocida como la “Capital Mundial del Café”."],
+    "Built Around the Railway": ["Crescida em torno da ferrovia", "Creció alrededor del ferrocarril"],
+    "The first train reached Londrina in 1935. The later station building, with its steep tiled roofs, now houses the Historical Museum.": ["O primeiro trem chegou a Londrina em 1935. O prédio posterior da estação, com seus telhados íngremes, hoje abriga o Museu Histórico.", "El primer tren llegó a Londrina en 1935. El edificio posterior de la estación, con sus tejados empinados, hoy alberga el Museo Histórico."],
+    "A Lake in the Heart of the City": ["Um lago no coração da cidade", "Un lago en el corazón de la ciudad"],
+    "Lago Igapó, an artificial lake formed by damming the Cambé stream, is the city's favourite place to walk, cycle and watch the sunset over the Gleba Palhano skyline.": ["O Lago Igapó, um lago artificial formado pelo represamento do ribeirão Cambé, é o lugar preferido da cidade para caminhar, pedalar e ver o pôr do sol sobre os prédios da Gleba Palhano.", "El Lago Igapó, un lago artificial formado al represar el arroyo Cambé, es el lugar favorito de la ciudad para caminar, ir en bici y ver el atardecer sobre los edificios de Gleba Palhano."],
+    "Modernist Architecture": ["Arquitetura modernista", "Arquitectura modernista"],
+    "The former bus station designed by Vilanova Artigas, now the Art Museum, was the first building in northern Paraná to be listed as national heritage.": ["A antiga rodoviária projetada por Vilanova Artigas, hoje Museu de Arte, foi o primeiro prédio do norte do Paraná tombado como patrimônio nacional.", "La antigua estación de autobuses diseñada por Vilanova Artigas, hoy Museo de Arte, fue el primer edificio del norte de Paraná declarado patrimonio nacional."],
+    "A Multicultural University City": ["Uma cidade universitária e multicultural", "Una ciudad universitaria y multicultural"],
+    "Japanese, Italian, German and other immigrant families helped build the city, and the State University of Londrina (UEL) keeps it young and lively.": ["Famílias de imigrantes japoneses, italianos, alemães e de outros países ajudaram a construir a cidade, e a Universidade Estadual de Londrina (UEL) a mantém jovem e animada.", "Familias de inmigrantes japoneses, italianos, alemanes y de otros países ayudaron a construir la ciudad, y la Universidad Estatal de Londrina (UEL) la mantiene joven y animada."],
+    "Aerial view of central Londrina with the Metropolitan Cathedral surrounded by trees and tall buildings": ["Vista aérea do centro de Londrina com a Catedral Metropolitana cercada por árvores e prédios altos", "Vista aérea del centro de Londrina con la Catedral Metropolitana rodeada de árboles y edificios altos"],
+    "Central Londrina, with the Metropolitan Cathedral at its heart.": ["O centro de Londrina, com a Catedral Metropolitana no meio.", "El centro de Londrina, con la Catedral Metropolitana en su corazón."],
+    "Branches of a coffee plant heavy with red and green coffee cherries": ["Galhos de um pé de café carregados de frutos vermelhos e verdes", "Ramas de un cafeto cargadas de cerezas de café rojas y verdes"],
+    "Coffee shaped the city's early growth and gave Londrina its nickname, the “Coffee City”.": ["O café moldou o crescimento inicial da cidade e deu a Londrina o apelido de “Cidade do Café”.", "El café marcó el primer crecimiento de la ciudad y le dio a Londrina su apodo, la “Ciudad del Café”."],
+    "Image Credits": ["Créditos das imagens", "Créditos de las imágenes"],
+    "All photographs belong to their authors and are used for this non-commercial student project.": ["Todas as fotos pertencem aos seus autores e são usadas neste projeto de estudante sem fins comerciais.", "Todas las fotos pertenecen a sus autores y se usan en este proyecto de estudiante sin fines comerciales."],
+    "Photographs used on this website, with author and source": ["Fotos usadas neste site, com autor e fonte", "Fotos usadas en este sitio, con autor y fuente"],
+    "Image": ["Imagem", "Imagen"],
+    "Used on": ["Usada em", "Usada en"],
+    "Author": ["Autor", "Autor"],
+    "Source": ["Fonte", "Fuente"],
+    "Lago Igapó skyline at sunset": ["Prédios do Lago Igapó ao pôr do sol", "Edificios del Lago Igapó al atardecer"],
+    "Home banner, Home, Attractions": ["Banner do Início, Início, Atrações", "Banner de Inicio, Inicio, Atracciones"],
+    "Home, Attractions": ["Início, Atrações", "Inicio, Atracciones"],
+    "Modern skyscrapers in Londrina": ["Arranha-céus modernos em Londrina", "Rascacielos modernos en Londrina"],
+    "Historical Museum (old railway station)": ["Museu Histórico (antiga estação ferroviária)", "Museo Histórico (antigua estación de tren)"],
+    "Art Museum": ["Museu de Arte", "Museo de Arte"],
+    "Arthur Thomas Park lake": ["Lago do Parque Arthur Thomas", "Lago del Parque Arthur Thomas"],
+    "Arthur Thomas Park entrance": ["Entrada do Parque Arthur Thomas", "Entrada del Parque Arthur Thomas"],
+    "Attractions (details)": ["Atrações (detalhes)", "Atracciones (detalles)"],
+    "Disclosure / Archive": ["Divulgação / Arquivo", "Divulgación / Archivo"],
+    "Botanical Garden": ["Jardim Botânico", "Jardín Botánico"],
+    "Visitor": ["Visitante", "Visitante"],
+    "Boussolé Rooftop restaurant": ["Restaurante Boussolé Rooftop", "Restaurante Boussolé Rooftop"],
+    "Igapó Lake and dam (aerial)": ["Lago Igapó e barragem (vista aérea)", "Lago Igapó y presa (vista aérea)"],
+    "Home slideshow": ["Apresentação do Início", "Presentación de Inicio"],
+    "Londrina skyline over the lake": ["Prédios de Londrina sobre o lago", "Edificios de Londrina sobre el lago"],
+    "Coffee plant": ["Pé de café", "Cafeto"],
+    "Freepik / Bank of Images": ["Freepik / Banco de imagens", "Freepik / Banco de imágenes"],
+    "Londrina City Guide logo": ["Logo do Londrina City Guide", "Logo de Londrina City Guide"],
+    "Header, Footer": ["Cabeçalho, Rodapé", "Cabecera, Pie de página"],
+    "AI-generated with Google Gemini (“Nano Banana”)": ["Gerado por IA com Google Gemini (“Nano Banana”)", "Generado con IA con Google Gemini (“Nano Banana”)"],
+    "Visitor Enquiries": ["Dúvidas de visitantes", "Consultas de visitantes"],
+    "Planning a trip to Londrina? Tell us a little about your visit and we will reply with tips. Fields marked * are required.": ["Planejando uma viagem a Londrina? Conte um pouco sobre sua visita e responderemos com dicas. Os campos marcados com * são obrigatórios.", "¿Planeas un viaje a Londrina? Cuéntanos un poco sobre tu visita y te responderemos con consejos. Los campos marcados con * son obligatorios."],
+    "First name *": ["Nome *", "Nombre *"],
+    "Last name *": ["Sobrenome *", "Apellido *"],
+    "Email address *": ["E-mail *", "Correo electrónico *"],
+    "Phone number": ["Telefone", "Teléfono"],
+    "Phone number *": ["Telefone *", "Teléfono *"],
+    "Required because you chose to be contacted by phone.": ["Obrigatório porque você escolheu ser contatado por telefone.", "Obligatorio porque elegiste que te contactemos por teléfono."],
+    "Have you visited Londrina before? *": ["Você já visitou Londrina? *", "¿Has visitado Londrina antes? *"],
+    "No, this will be my first visit": ["Não, esta será minha primeira visita", "No, será mi primera visita"],
+    "Yes, I have been before": ["Sim, já estive aí", "Sí, ya he estado"],
+    "I live in Londrina": ["Moro em Londrina", "Vivo en Londrina"],
+    "Which places did you visit last time?": ["Quais lugares você visitou da última vez?", "¿Qué lugares visitaste la última vez?"],
+    "We will suggest something new for your next trip.": ["Vamos sugerir algo novo para a sua próxima viagem.", "Te sugeriremos algo nuevo para tu próximo viaje."],
+    "When are you planning to travel?": ["Quando você pretende viajar?", "¿Cuándo piensas viajar?"],
+    "Who are you travelling with?": ["Com quem você vai viajar?", "¿Con quién viajas?"],
+    "On my own": ["Sozinho(a)", "Solo/a"],
+    "With a partner": ["Com o(a) parceiro(a)", "En pareja"],
+    "Family with children": ["Família com crianças", "Familia con niños"],
+    "Group of friends": ["Grupo de amigos", "Grupo de amigos"],
+    "Business trip": ["Viagem de trabalho", "Viaje de negocios"],
+    "What are you interested in? *": ["No que você tem interesse? *", "¿Qué te interesa? *"],
+    "Parks & nature": ["Parques e natureza", "Parques y naturaleza"],
+    "Landmarks & architecture": ["Marcos e arquitetura", "Monumentos y arquitectura"],
+    "Museums & culture": ["Museus e cultura", "Museos y cultura"],
+    "Food & drink": ["Comida e bebida", "Comida y bebida"],
+    "Coffee heritage & history": ["História e herança do café", "Historia y herencia del café"],
+    "What is your enquiry about?": ["Sobre o que é a sua mensagem?", "¿Sobre qué es tu consulta?"],
+    "Help planning an itinerary": ["Ajuda para montar um roteiro", "Ayuda para planificar un itinerario"],
+    "General travel advice": ["Dicas gerais de viagem", "Consejos generales de viaje"],
+    "Accessibility information": ["Informações de acessibilidade", "Información de accesibilidad"],
+    "Group or school visit": ["Visita em grupo ou escolar", "Visita en grupo o escolar"],
+    "Feedback about this guide": ["Opinião sobre este guia", "Opinión sobre esta guía"],
+    "Your message *": ["Sua mensagem *", "Tu mensaje *"],
+    "How should we reply?": ["Como devemos responder?", "¿Cómo te respondemos?"],
+    "By email": ["Por e-mail", "Por correo"],
+    "By phone": ["Por telefone", "Por teléfono"],
+    "Send me the monthly \"What's on in Londrina\" email": ["Quero receber o e-mail mensal \"O que acontece em Londrina\"", "Envíame el correo mensual \"Qué pasa en Londrina\""],
+    "I agree to be contacted about this enquiry *": ["Concordo em ser contatado(a) sobre esta mensagem *", "Acepto que me contacten sobre esta consulta *"],
+    "Send Enquiry": ["Enviar mensagem", "Enviar consulta"],
+    "Please enter a valid email address, e.g. name@example.com.": ["Digite um e-mail válido, por exemplo nome@exemplo.com.", "Escribe un correo válido, por ejemplo nombre@ejemplo.com."],
+    "Please enter your first name.": ["Digite seu nome.", "Escribe tu nombre."],
+    "Please enter your last name.": ["Digite seu sobrenome.", "Escribe tu apellido."],
+    "Please enter your email address.": ["Digite seu e-mail.", "Escribe tu correo electrónico."],
+    "Please enter a phone number so we can call you.": ["Digite um telefone para podermos ligar para você.", "Escribe un teléfono para que podamos llamarte."],
+    "Please use digits only, e.g. +55 43 99999 9999.": ["Use apenas números, por exemplo +55 43 99999 9999.", "Usa solo números, por ejemplo +55 43 99999 9999."],
+    "Please choose this month or a future month.": ["Escolha este mês ou um mês futuro.", "Elige este mes o un mes futuro."],
+    "Your message must be at least 10 characters.": ["Sua mensagem precisa ter pelo menos 10 caracteres.", "Tu mensaje debe tener al menos 10 caracteres."],
+    "Please tick this box so we can reply to you.": ["Marque esta caixa para podermos responder.", "Marca esta casilla para que podamos responderte."]
+};
+
+// Texts that change (numbers, names, emails) are translated with patterns.
+// $1 and $2 keep that part as it is. {t1} translates that part.
+// {l2} translates a list separated by commas.
+const TRANSLATION_PATTERNS = [
+    { find: /^Page views on this device: (\d+)$/, pt: "Visualizações neste dispositivo: $1", es: "Visitas en este dispositivo: $1" },
+    { find: /^Photo: (.+)$/, pt: "Foto: $1", es: "Foto: $1" },
+    { find: /^(.+) · Photo: (.+)$/, pt: "{t1} · Foto: $2", es: "{t1} · Foto: $2" },
+    { find: /^📍 (.+)$/, pt: "📍 {t1}", es: "📍 {t1}" },
+    { find: /^Show photo (\d+): (.+)$/, pt: "Mostrar foto $1: {t2}", es: "Mostrar foto $1: {t2}" },
+    { find: /^Photo of (.+)$/, pt: "Foto de {t1}", es: "Foto de {t1}" },
+    { find: /^Google Map of (.+)$/, pt: "Mapa do Google: {t1}", es: "Mapa de Google: {t1}" },
+    { find: /^(\d+) characters left$/, pt: "$1 caracteres restantes", es: "Quedan $1 caracteres" },
+    { find: /^Please correct the (\d+) highlighted field\(s\)\.$/, pt: "Corrija o(s) $1 campo(s) destacado(s).", es: "Corrige el/los $1 campo(s) marcado(s)." },
+    { find: /^Thank you, (.+)! Your enquiry has been received\.$/, pt: "Obrigado, $1! Recebemos sua mensagem.", es: "¡Gracias, $1! Hemos recibido tu consulta." },
+    { find: /^We will email you at (.+) with tips about: (.+)\.$/, pt: "Vamos enviar um e-mail para $1 com dicas sobre: {l2}.", es: "Te escribiremos a $1 con consejos sobre: {l2}." },
+    { find: /^We will call you on (.+) with tips about: (.+)\.$/, pt: "Vamos ligar para $1 com dicas sobre: {l2}.", es: "Te llamaremos al $1 con consejos sobre: {l2}." }
+];
+
+// The language that is showing now ('en', 'pt' or 'es')
+let currentLanguage = 'en';
+
+// The English text of every translated element, so we can go back to it
+const englishTexts = new WeakMap();
+
+// Same list the other way round (Portuguese or Spanish -> English)
+const backToEnglish = {};
+for (let english in TRANSLATIONS) {
+    backToEnglish[TRANSLATIONS[english][0]] = english;
+    backToEnglish[TRANSLATIONS[english][1]] = english;
+}
+
+// Find the English version of a text (it may already be translated)
+function toEnglish(text) {
+    return backToEnglish[text] || text;
+}
+
+// Translate one English text into the chosen language
+function translateText(text, language) {
+
+    // English, or an empty text: nothing to do
+    if (language === 'en' || text.trim() === '') {
+        return text;
+    }
+
+    // Keep the spaces before and after the text
+    const start = text.match(/^\s*/)[0];
+    const end = text.match(/\s*$/)[0];
+    const english = toEnglish(text.trim().replace(/\s+/g, ' '));
+    const index = language === 'pt' ? 0 : 1;
+
+    // 1. The whole text is in the list
+    if (TRANSLATIONS[english]) {
+        return start + TRANSLATIONS[english][index] + end;
+    }
+
+    // 2. The text matches one of the patterns
+    for (let pattern of TRANSLATION_PATTERNS) {
+        const parts = english.match(pattern.find);
+
+        if (parts !== null) {
+            let result = pattern[language];
+
+            for (let i = 1; i < parts.length; i++) {
+                const list = parts[i].split(', ').map(item => translateText(item, language));
+                result = result.replace('$' + i, parts[i]);
+                result = result.replace('{t' + i + '}', translateText(parts[i], language));
+                result = result.replace('{l' + i + '}', list.join(', '));
+            }
+
+            return start + result + end;
+        }
+    }
+
+    // 3. Names of places, people and websites stay the same
+    return text;
+}
+
+// Translate one text node (the words between HTML tags)
+function translateNode(node) {
+    let saved = englishTexts.get(node);
+
+    // A new text, or one that JavaScript changed: remember it in English
+    if (saved === undefined || node.nodeValue !== saved.shown) {
+        saved = { english: toEnglish(node.nodeValue), shown: '' };
+    }
+
+    const newText = translateText(saved.english, currentLanguage);
+
+    if (node.nodeValue !== newText) {
+        node.nodeValue = newText;
+    }
+
+    saved.shown = newText;
+    englishTexts.set(node, saved);
+}
+
+// Translate the attributes that people (or screen readers) can see
+const TRANSLATED_ATTRIBUTES = ['alt', 'placeholder', 'aria-label', 'title'];
+
+function translateAttributes(element) {
+    let saved = englishTexts.get(element);
+
+    if (saved === undefined) {
+        saved = {};
+        englishTexts.set(element, saved);
+    }
+
+    for (let name of TRANSLATED_ATTRIBUTES) {
+        const value = element.getAttribute(name);
+
+        if (value === null || element.classList.contains('lang-btn')) {
+            continue;
+        }
+
+        if (saved[name] === undefined || value !== saved[name].shown) {
+            saved[name] = { english: toEnglish(value), shown: '' };
+        }
+
+        const newValue = translateText(saved[name].english, currentLanguage);
+
+        if (value !== newValue) {
+            element.setAttribute(name, newValue);
+        }
+
+        saved[name].shown = newValue;
+    }
+}
+
+// Translate an element and everything inside it
+function translateElement(root) {
+
+    // Do not translate code or the text a visitor types
+    if (root.nodeType === Node.ELEMENT_NODE && root.closest('script, style, textarea')) {
+        return;
+    }
+
+    if (root.nodeType === Node.TEXT_NODE) {
+        translateNode(root);
+        return;
+    }
+
+    translateAttributes(root);
+
+    for (let element of root.querySelectorAll('*')) {
+        if (!element.closest('script, style, textarea')) {
+            translateAttributes(element);
+        }
+    }
+
+    // Walk through all text nodes inside the element
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+
+    while (node !== null) {
+        if (!node.parentElement.closest('script, style, textarea')) {
+            translateNode(node);
+        }
+        node = walker.nextNode();
+    }
+}
+
+// The English text of an element (used by the search in PART 8,
+// so "Igapó Lake" is still found when the page is in Portuguese)
+function englishTextOf(element) {
+    let text = '';
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+
+    while (node !== null) {
+        const saved = englishTexts.get(node);
+        text = text + ' ' + (saved ? saved.english : node.nodeValue);
+        node = walker.nextNode();
+    }
+
+    return text;
+}
+
+// A text in all 3 languages (used by the Home search in PART 5)
+function inAllLanguages(text) {
+    return text + ' ' + translateText(text, 'pt') + ' ' + translateText(text, 'es');
+}
+
+// Read and save the chosen language (try/catch: storage can be blocked)
+function getSavedLanguage() {
+    try {
+        return localStorage.getItem('londrinaLanguage') || 'en';
+    } catch (error) {
+        return 'en';
+    }
+}
+
+function saveLanguage(language) {
+    try {
+        localStorage.setItem('londrinaLanguage', language);
+    } catch (error) {
+        // Storage is blocked: the language only changes on this page
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Get HTML elements
+    const languageButtons = document.querySelectorAll('.lang-btn');
+    const englishTitle = document.title;
+    const htmlLanguages = { en: 'en-GB', pt: 'pt-BR', es: 'es' };
+
+    // Show the page in one language
+    function setLanguage(language) {
+        currentLanguage = language;
+
+        // Tell the browser and screen readers which language the page is in
+        document.documentElement.lang = htmlLanguages[language];
+        document.title = translateText(englishTitle, language);
+
+        translateElement(document.body);
+
+        // Mark the button of the chosen language
+        for (let button of languageButtons) {
+            const chosen = button.getAttribute('data-lang') === language;
+            button.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+        }
+    }
+
+    // Listen for clicks on the EN / PT / ES buttons
+    languageButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const language = button.getAttribute('data-lang');
+            saveLanguage(language);
+            setLanguage(language);
+            trackEvent('change_language', { language: language });
+        });
+    });
+
+    // Texts that JavaScript adds later (error messages, favourites,
+    // cookie banner...) are translated as soon as they appear
+    const watcher = new MutationObserver(changes => {
+        if (currentLanguage === 'en') {
+            return;
+        }
+
+        for (let change of changes) {
+            if (change.type === 'characterData') {
+                translateElement(change.target);
+            } else if (change.type === 'attributes') {
+                translateAttributes(change.target);
+            } else {
+                change.addedNodes.forEach(node => translateElement(node));
+            }
+        }
+    });
+
+    watcher.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: TRANSLATED_ATTRIBUTES
+    });
+
+    // Open the page in the language chosen before
+    const savedLanguage = getSavedLanguage();
+
+    if (savedLanguage !== 'en') {
+        setLanguage(savedLanguage);
     }
 
 });

@@ -366,6 +366,45 @@ header nav a.active {
   text-underline-offset: 6px;
 }
 
+/* --- Language buttons (EN / PT / ES) --- */
+/* On phones they sit at the bottom of the open menu */
+.lang-item {
+  padding: 13px 16px;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.lang-btn {
+  min-width: 40px;
+  padding: 6px 10px;
+  border: 1px solid #006A96;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  color: #006A96;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.lang-btn:hover {
+  background-color: #E9F1FA;
+}
+
+/* The language that is showing now: filled in dark blue */
+.lang-btn[aria-pressed="true"] {
+  background-color: #006A96;
+  color: #FFFFFF;
+}
+
+.lang-btn:focus-visible {
+  outline: 3px solid #00ABE4;
+  outline-offset: 2px;
+}
+
 /* --- Number of saved favourites --- */
 #fav-count {
   background-color: #00ABE4;
@@ -1438,6 +1477,13 @@ footer a:hover {
 
   header nav a {
     padding: 8px 13px;
+  }
+
+  /* Language buttons in the same row as the menu */
+  .lang-item {
+    display: flex;
+    align-items: center;
+    padding: 0;
   }
 
   .hero h1 {
