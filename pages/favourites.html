@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: makes the page responsive on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Analytics 4 (gtag.js). Consent Mode: analytics cookies stay OFF
+       until the visitor clicks "Accept" in the cookie banner (UK GDPR / PECR). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('londrinaCookieConsent'); } catch (e) {}
+    gtag('consent', 'default', {
+      analytics_storage: savedConsent === 'accepted' ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-5MBW9X3YEJ');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5MBW9X3YEJ"></script>
+  <!-- End Google Analytics -->
+  <!-- SEO: description, keywords and author of the website -->
+  <meta name="description" content="Your saved Londrina attractions.">
+  <meta name="keywords" content="Londrina favourites, saved attractions, trip planner">
+  <meta name="author" content="Daniel Camargo Moreira">
+  <!-- Open Graph: how the link looks when it is shared -->
+  <meta property="og:title" content="My Favourites | Londrina City Guide">
+  <meta property="og:description" content="Your saved Londrina attractions.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Londrina City Guide">
+  <meta property="og:image" content="../media/images/cathedral.jpg">
+  <meta property="og:image:alt" content="Metropolitan Cathedral of Londrina">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Page title (shown on the browser tab and in Google results) -->
+  <title>Favourites | Londrina City Guide</title>
+  <!-- Favicon: small logo shown on the browser tab -->
+  <link rel="icon" href="../media/images/favicon.png" type="image/png">
+  <!-- External CSS (one file for all pages) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen reader users jump past the menu -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER: logo and menu (same on every page) -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="../media/images/logo-for-light-bg.webp" alt="" class="logo-img" width="256" height="144">
+        <span class="logo-text">Londrina <span>City Guide</span></span>
+      </a>
+      <!-- Button that opens the menu on mobile -->
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <!-- MAIN NAVIGATION: aria-current marks the page you are on; the number shows how many favourites are saved -->
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="favourites.html" class="active">Favourites <span id="fav-count">0</span></a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1>My Favourites</h1>
+      <!-- TOTAL: JavaScript updates the number every time a favourite is added or removed -->
+      <p aria-live="polite">You have <strong id="fav-total">0</strong> saved attractions.</p>
+      <!-- Message shown when no attraction has been saved yet -->
+      <p id="favourites-empty" class="empty-message">No favourites yet. Visit the <a href="attractions.html">Attractions</a> page to add some.</p>
+      <h2 class="sr-only">Saved attractions</h2>
+      <!-- FAVOURITES LIST: JavaScript creates one card for each saved attraction (saved in localStorage) -->
+      <div id="favourites-list" class="cards"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER: about the guide, contact details and links (same on every page) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer / About: logo, short description and page views (counted by JavaScript) -->
+        <section aria-labelledby="footer-about-favourites">
+          <div class="footer-logo">
+            <img src="../media/images/logo-for-dark-bg.webp" alt="" width="390" height="220" loading="lazy">
+          </div>
+          <h2 id="footer-about-favourites" class="footer-title">Londrina City Guide</h2>
+          <p>An independent visitor guide to Londrina, the Coffee City of northern Paraná.</p>
+          <p id="page-views" class="footer-note"></p>
+        </section>
+
+        <!-- Footer / Contact Us (dados fictícios: projeto acadêmico) -->
+        <section aria-labelledby="footer-contact-favourites">
+          <h2 id="footer-contact-favourites" class="footer-title">Contact Us</h2>
+          <address>
+            <p>Email: <a href="mailto:hello@londrinacityguide.example">hello@londrinacityguide.example</a></p>
+            <p>Phone: <a href="tel:+447700900461">+44 7700 900461</a></p>
+            <p>Address: Av. Higienópolis, 100 – Centro, Londrina – PR, Brazil</p>
+          </address>
+          <div class="social-links" role="group" aria-label="Social media">
+            <a href="https://www.facebook.com/londrinacityguide" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/londrinacityguide" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://twitter.com/londrinacityguide" target="_blank" rel="noopener">X / Twitter</a>
+          </div>
+          <p class="footer-note">Contact details are fictional (student project).</p>
+        </section>
+
+        <!-- Footer / Useful Links: official websites for visitors -->
+        <nav aria-labelledby="footer-useful-favourites">
+          <h2 id="footer-useful-favourites" class="footer-title">Useful Links</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.ccraeroportos.com.br/londrina-pr/sobre-o-aeroporto" target="_blank" rel="noopener">Airport (LDB)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.booking.com/city/br/londrina.html" target="_blank" rel="noopener">Hotels in Londrina<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://cmtu.londrina.pr.gov.br/" target="_blank" rel="noopener">Public transport (CMTU)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.londrina.pr.gov.br/" target="_blank" rel="noopener">Londrina City Council<span class="sr-only"> (new tab)</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Footer / Quick Links: pages of this website -->
+        <nav aria-labelledby="footer-links-favourites">
+          <h2 id="footer-links-favourites" class="footer-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="attractions.html">All attractions</a></li>
+            <li><a href="favourites.html">My favourites</a></li>
+            <li><a href="about.html">About Londrina</a></li>
+            <li><a href="contact.html">Send an enquiry</a></li>
+            <li><a href="about.html#image-credits">Image credits</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Footer / Copyright and student details -->
+      <div class="copyright">
+        <p>&copy; 2026 Londrina City Guide. All rights reserved.</p>
+        <p>CPU4104 Web Development • Daniel Camargo Moreira • ID G1418730</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: one file for all pages (each part only runs on the page that needs it) -->
+  <script src="../js/script.js"></script>
+</body>
+</html>

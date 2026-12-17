@@ -1,0 +1,1508 @@
+/* ===== Colors used on the site (reference only) =====
+   light blue ..... #E9F1FA  (page background)
+   bright blue .... #00ABE4  (buttons, highlights)
+   white .......... #FFFFFF  (header, cards)
+   dark navy ...... #0B2A3C  (text, footer)
+   dark blue ...... #006A96  (headings, links)
+   grey ........... #4A5D6B  (small text, hints)
+   border blue .... #B9CFE3  (borders, footer text)
+   pale blue ...... #F5F9FD  (table rows)
+   red ............ #C0392B  (error messages)
+   dark red ....... #B91C1C  (Remove button)
+   darker red ..... #7F1D1D  (Remove button on hover)
+   pale red ....... #FDECEA  (error box)
+   brown red ...... #8E1B10  (error box text)
+
+   Contrast check (WCAG AA): dark navy on bright blue = 5.6:1,
+   dark blue on light blue = 5.3:1, white on dark navy = 14.9:1.
+
+   Font: the system font of each device
+   (San Francisco on Mac/iPhone, Segoe UI on Windows, Roboto on Android)
+*/
+
+
+/* ===== Base ===== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;         /* form controls stay light, even in dark mode */
+  scroll-behavior: smooth;
+  scroll-padding-top: 150px;   /* links with # do not hide under the fixed header */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #E9F1FA;
+  color: #0B2A3C;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+h1, h2 {
+  color: #006A96;
+  margin-bottom: 16px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: #006A96;
+}
+
+/* Centre the content and keep it from getting too wide */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 48px 0;
+}
+
+/* Short text under a page or section title */
+.intro {
+  margin-bottom: 24px;
+}
+
+
+/* ===== Accessibility helpers ===== */
+
+/* Text only for screen readers (hidden on screen) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Skip to main content" link: only appears when it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background-color: #00ABE4;
+  color: #0B2A3C;
+  padding: 10px 16px;
+  font-weight: bold;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Dark outline when using the keyboard (Tab key) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0B2A3C;
+  outline-offset: 2px;
+}
+
+/* On the dark footer the outline is bright blue, so it can be seen */
+footer :focus-visible,
+.skip-link:focus-visible {
+  outline-color: #00ABE4;
+}
+
+/* The hidden attribute and the .hidden class always hide */
+[hidden],
+.hidden {
+  display: none !important;
+}
+
+
+/* ===== Buttons ===== */
+
+/* Main button: bright blue with dark text (white text would be too pale) */
+.btn {
+  display: inline-block;
+  background-color: #00ABE4;
+  color: #0B2A3C;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: #0B2A3C;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Favourite button after the place is saved ("✓ Saved") */
+.add-fav.saved {
+  background-color: #E9F1FA;
+  color: #006A96;
+}
+
+.add-fav.saved:hover {
+  background-color: #0B2A3C;
+  color: #FFFFFF;
+}
+
+/* Red "Remove" button on the Favourites page */
+.btn-danger {
+  background-color: #B91C1C;
+  color: #FFFFFF;
+}
+
+.btn-danger:hover {
+  background-color: #7F1D1D;
+}
+
+.btn-small {
+  padding: 6px 13px;
+  font-size: 14px;
+}
+
+/* White button with a blue border ("Map", "See all attractions") */
+.btn-map {
+  background-color: #FFFFFF;
+  color: #006A96;
+  border: 2px solid #006A96;
+}
+
+
+/* ===== Header and menu ===== */
+
+/* sticky: the header stays at the top when the page scrolls */
+header {
+  background-color: #FFFFFF;
+  color: #0B2A3C;
+  border-bottom: 4px solid #00ABE4;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Flex puts the logo and the menu button side by side.
+   flex-wrap lets the search go to a new line. */
+.nav-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0B2A3C;
+  font-size: 18px;   /* very small phones; 22px from 375px */
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 32px;   /* small phones: smaller, so the menu button fits on the same line */
+  width: auto;
+}
+
+/* "City Guide" in dark blue */
+.logo-text span {
+  color: #006A96;
+}
+
+/* ☰ button that opens the menu on phones */
+.menu-toggle {
+  background: none;
+  border: none;
+  color: #0B2A3C;
+  font-size: 29px;
+  cursor: pointer;
+}
+
+/* Search box in the Home banner (hero), with a magnifying glass icon */
+.hero-search {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  text-align: left;
+}
+
+.hero-search .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #006A96;
+  pointer-events: none;
+}
+
+.hero-search input {
+  width: 100%;
+  padding: 11px 20px 11px 46px;
+  border: 1px solid #006A96;
+  border-radius: 999px;
+  background-color: #E9F1FA;
+  color: #0B2A3C;
+  font-family: inherit;
+  font-size: 16px;
+  box-shadow: 0 4px 14px rgba(11, 42, 60, 0.25);
+}
+
+.hero-search input::placeholder {
+  color: #4A5D6B;
+}
+
+.hero-search input:focus {
+  outline: 3px solid #00ABE4;
+  outline-offset: 2px;
+}
+
+/* List of suggestions under the search box (filled by JavaScript) */
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(11, 42, 60, 0.18);
+  overflow: hidden;
+  z-index: 150;
+}
+
+.search-suggestions a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 16px;
+  color: #0B2A3C;
+  text-decoration: none;
+}
+
+/* Category name on the right of each suggestion */
+.search-suggestions a span {
+  font-size: 13px;
+  color: #006A96;
+  font-weight: 600;
+}
+
+.search-suggestions a:hover,
+.search-suggestions a:focus {
+  background-color: #E9F1FA;
+}
+
+.search-suggestions .no-suggestion {
+  padding: 11px 16px;
+  color: #4A5D6B;
+}
+
+/* On phones the <nav> is taken out of the header row (position: absolute),
+   so it does not use space and the ☰ button sits in the right corner.
+   It opens just under the header. */
+header nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+/* On phones the menu is a vertical list under the header,
+   hidden until the ☰ button adds the class "active" */
+header nav ul {
+  display: none;
+  flex-direction: column;
+  list-style: none;
+  background-color: #FFFFFF;
+  border-bottom: 4px solid #00ABE4;
+  padding: 16px;
+}
+
+header nav ul.active {
+  display: flex;
+}
+
+header nav a {
+  display: block;
+  color: #0B2A3C;
+  padding: 13px 16px;
+  text-decoration: none;
+}
+
+/* Hover colour, and the page you are on (underlined in bright blue) */
+header nav a:hover,
+header nav a.active {
+  color: #006A96;
+}
+
+header nav a.active {
+  text-decoration: underline;
+  text-decoration-color: #00ABE4;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* --- Number of saved favourites --- */
+#fav-count {
+  background-color: #00ABE4;
+  color: #0B2A3C;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+
+/* ===== Home page: slideshow (hero) ===== */
+
+/* position: relative lets the photos sit behind the text.
+   Grid: text in the middle (1fr), controls at the bottom (auto). */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 70vh;
+  background-color: #0B2A3C;
+  color: #FFFFFF;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  text-align: center;
+}
+
+/* All photos are on top of each other, invisible (opacity 0) */
+.hero-slides,
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.hero-slide {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+/* The photo with the class "is-active" is visible and zooms slowly */
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slide.is-active img {
+  animation: slow-zoom 8s ease-out forwards;
+}
+
+/* Dark blue layer over the photos so the white text is easy to read */
+.hero-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(11, 42, 60, 0.55), rgba(0, 106, 150, 0.45));
+}
+
+/* z-index puts the text above the photos and the blue layer */
+.hero-content,
+.hero-controls {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0 24px;
+}
+
+.hero h1 {
+  color: #FFFFFF;
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.hero h1,
+.hero-content p {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content p {
+  font-size: 19px;
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+/* Small "balloon" label that floats up and down */
+.hero .hero-tag {
+  display: inline-block;
+  background-color: rgba(11, 42, 60, 0.6);
+  color: #00ABE4;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: none;
+  margin-bottom: 16px;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+/* Caption, dots and Pause button at the bottom of the slideshow */
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 16px;
+}
+
+.hero-caption {
+  flex: 1 1 200px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.hero-dots {
+  display: flex;
+  gap: 4px;
+}
+
+/* Each dot is a 28px button (easy to tap) with a small circle inside */
+.hero-dot {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.hero-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  transition: background-color 0.2s;
+}
+
+/* The dot of the photo on screen is filled in bright blue */
+.hero-dot[aria-current="true"]::before {
+  background-color: #00ABE4;
+  border-color: #00ABE4;
+}
+
+.hero-pause {
+  background-color: rgba(11, 42, 60, 0.7);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hero-pause:hover {
+  background-color: rgba(11, 42, 60, 0.9);
+}
+
+
+/* ===== Home page: Why Visit, Featured, Plan Your Trip ===== */
+
+/* Grid: 1 column on phones (more columns in section 13) */
+.quick-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  list-style: none;
+}
+
+.quick-facts li {
+  background-color: #FFFFFF;
+  border-left: 5px solid #00ABE4;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+  padding: 16px 20px;
+  transition: transform 0.2s ease;
+}
+
+.quick-facts li:hover {
+  transform: translateY(-4px);
+}
+
+.quick-facts strong {
+  display: block;
+  color: #006A96;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+/* "See all attractions" button under the featured cards */
+.section-cta {
+  text-align: center;
+  margin-top: 32px;
+}
+
+/* --- Plan Your Trip --- */
+.plan-section {
+  background-color: #FFFFFF;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  list-style: none;
+}
+
+.plan-card {
+  background-color: #E9F1FA;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.plan-card h3 {
+  color: #0B2A3C;
+  margin: 12px 0 8px;
+}
+
+/* Circle with the icon. On hover it turns dark navy and tilts. */
+.plan-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #00ABE4;
+  color: #0B2A3C;
+  font-size: 26px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.plan-card:hover .plan-icon {
+  background-color: #0B2A3C;
+  color: #FFFFFF;
+  transform: rotate(-6deg);
+}
+
+/* Line icons drawn with SVG (the line uses the text colour) */
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plan-links {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.plan-links li {
+  margin-bottom: 4px;
+}
+
+.plan-links a {
+  font-weight: bold;
+}
+
+
+/* ===== Attractions page: search, filters and cards ===== */
+
+.filters {
+  margin: 24px 0;
+}
+
+#search {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #B9CFE3;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #0B2A3C;
+  font-family: inherit;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  background-color: #FFFFFF;
+  border: 1px solid #B9CFE3;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #0B2A3C;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #00ABE4;
+  border-color: #00ABE4;
+  color: #0B2A3C;
+  font-weight: 600;
+}
+
+/* "No attractions match" and "No favourites yet" messages */
+#no-results,
+.empty-message {
+  color: #4A5D6B;
+  margin-top: 16px;
+}
+
+/* Cards: 1 column on phones (also used by Home and Favourites) */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+  animation: fade-up 0.5s ease both;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* Card opened from the Home page (attractions.html#id) */
+.card.highlight {
+  outline: 3px solid #00ABE4;
+  outline-offset: 3px;
+  animation: pulse 1.4s ease 3;
+}
+
+/* The photo sits in a box (overflow: hidden), so when it zooms
+   it stays inside its space and does not cover the text.
+   position: relative lets the photo credit sit on top of the photo. */
+.card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Photo credit in the bottom-right corner of the photo */
+.photo-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(11, 42, 60, 0.75);
+  color: #FFFFFF;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-top-left-radius: 6px;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* The photo zooms a little when the mouse is over the card */
+.card:hover .card-image img {
+  transform: scale(1.07);
+}
+
+.card-content {
+  padding: 20px;
+}
+
+/* Small label with the category (Parks, Food...) */
+.category {
+  display: inline-block;
+  background-color: #E9F1FA;
+  color: #006A96;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.location {
+  font-size: 14px;
+  color: #4A5D6B;
+  margin: 8px 0;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Details: hidden at first, opened by the View Details button */
+.details {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #E9F1FA;
+}
+
+/* Extra photo inside the details (Arthur Thomas Park entrance) */
+.details .card-image {
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.card .details img {
+  height: auto;
+}
+
+
+/* ===== Attractions page: map ===== */
+
+.map-section {
+  margin-top: 48px;
+}
+
+/* Label and list side by side (they wrap on small screens) */
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 16px 0;
+}
+
+.map-controls label {
+  font-weight: 600;
+}
+
+.map-controls select {
+  flex: 1 1 260px;
+  max-width: 100%;
+  padding: 13px;
+  border: 1px solid #B9CFE3;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #0B2A3C;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.map-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+  background-color: #FFFFFF;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+}
+
+
+/* ===== About page ===== */
+
+/* Big photo at the top of the page (same card style as the gallery) */
+.about-banner {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+  margin-bottom: 32px;
+}
+
+/* height: auto shows the whole photo (buildings and sky are not cut) */
+.about-banner img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s ease;
+}
+
+.about-banner figcaption {
+  padding: 14px 16px 16px;
+  font-size: 15px;
+}
+
+/* Six white boxes with a bright blue line on top */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 32px 0;
+}
+
+.info-box {
+  background-color: #FFFFFF;
+  border-top: 5px solid #00ABE4;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+}
+
+.info-box h2 {
+  color: #0B2A3C;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+/* The About photos use the same style as the attraction cards:
+   white card, shadow and lift on hover */
+.about-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 32px 0 48px;
+}
+
+.about-gallery figure {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.about-banner,
+.about-gallery figure {
+  transition: transform 0.2s ease;
+}
+
+.about-banner:hover,
+.about-gallery figure:hover {
+  transform: translateY(-4px);
+}
+
+.about-gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* The About photos zoom a little when the mouse is over them */
+.about-banner:hover .card-image img,
+.about-gallery figure:hover .card-image img {
+  transform: scale(1.07);
+}
+
+.about-gallery figcaption {
+  padding: 14px 16px 16px;
+  font-size: 15px;
+}
+
+/* "Photo: ..." line under each caption */
+.credit-line {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #4A5D6B;
+}
+
+/* --- Image credits table --- */
+.credits-section {
+  scroll-margin-top: 150px;
+}
+
+/* On phones the table can scroll sideways */
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 106, 150, 0.12);
+}
+
+.credits-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background-color: #FFFFFF;
+  font-size: 15px;
+}
+
+.credits-table th,
+.credits-table td {
+  padding: 11px 16px;
+  text-align: left;
+  border-bottom: 1px solid #E9F1FA;
+}
+
+.credits-table th {
+  background-color: #0B2A3C;
+  color: #FFFFFF;
+}
+
+.credits-table tbody tr:nth-child(even) {
+  background-color: #F5F9FD;
+}
+
+/* Credits still to be filled in (shown in red so they are easy to find) */
+.credit-missing {
+  color: #C0392B;
+  font-style: italic;
+}
+
+
+/* ===== Contact page ===== */
+
+.contact-form {
+  max-width: 760px;
+  margin-top: 24px;
+}
+
+/* Two fields side by side on bigger screens (see section 13) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Label on top of the field */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #B9CFE3;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #0B2A3C;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* Groups of radio buttons or checkboxes */
+fieldset.form-group {
+  border: 1px solid #B9CFE3;
+  border-radius: 8px;
+  padding: 13px 16px 16px;
+  background-color: #FFFFFF;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+/* Radio buttons and checkboxes: box and text on the same line */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;            /* easy to tap on phones */
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.choice-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* White radio buttons and checkboxes, drawn with CSS
+   (appearance: none removes the browser's own style) */
+.form-group .choice input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border: 2px solid #4A5D6B;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.form-group .choice input[type="radio"] {
+  border-radius: 50%;
+}
+
+.form-group .choice input[type="checkbox"] {
+  border-radius: 5px;
+}
+
+.form-group .choice input:hover,
+.form-group .choice input:checked {
+  border-color: #006A96;
+}
+
+/* Radio: blue dot in the middle when selected */
+.choice input[type="radio"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #006A96;
+  transform: scale(0);
+  transition: transform 0.15s;
+}
+
+.choice input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+/* Checkbox: blue tick when ticked */
+.choice input[type="checkbox"]::before {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid #006A96;
+  border-width: 0 3px 3px 0;
+  margin-top: -3px;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s;
+}
+
+.choice input[type="checkbox"]:checked::before {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Small help text under a field */
+.field-hint {
+  display: block;
+  font-size: 14px;
+  color: #4A5D6B;
+  margin-top: 5px;
+}
+
+/* "500 characters left" (turns red near the limit) */
+.char-counter {
+  display: block;
+  text-align: right;
+  font-size: 14px;
+  color: #4A5D6B;
+  margin-top: 5px;
+}
+
+.char-counter.warning {
+  color: #C0392B;
+  font-weight: 600;
+}
+
+.error-msg {
+  display: block;
+  color: #C0392B;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Field with an error: red border (aria-invalid is added by JavaScript) */
+.form-group [aria-invalid="true"] {
+  border: 2px solid #C0392B;
+}
+
+/* Message after pressing "Send Enquiry" */
+.form-feedback {
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+.form-feedback:empty {
+  display: none;
+}
+
+.form-feedback.is-error {
+  padding: 13px 16px;
+  background-color: #FDECEA;
+  color: #8E1B10;
+  font-weight: 600;
+}
+
+.form-feedback.is-success {
+  padding: 16px;
+  background-color: #FFFFFF;
+  border-left: 6px solid #00ABE4;
+}
+
+.form-feedback.is-success p {
+  margin-top: 6px;
+}
+
+
+/* ===== Footer and cookie banner ===== */
+
+/* Dark navy footer so the light logo stands out */
+footer {
+  background-color: #0B2A3C;
+  color: #FFFFFF;
+  border-top: 6px solid #00ABE4;
+  padding: 40px 0 16px;
+  margin-top: 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.footer-logo img {
+  height: 110px;
+  width: auto;
+  margin-bottom: 8px;
+}
+
+/* Column titles with a short bright blue line under them */
+.footer-title {
+  display: inline-block;
+  color: #FFFFFF;
+  font-size: 18px;
+  margin-bottom: 11px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid #00ABE4;
+}
+
+footer p {
+  margin-bottom: 6px;
+}
+
+footer address {
+  font-style: normal;
+}
+
+footer a {
+  color: #00ABE4;
+  overflow-wrap: anywhere;     /* long email addresses break instead of overflowing */
+}
+
+footer a:hover {
+  color: #FFFFFF;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 6px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 13px 0;
+}
+
+.social-links a {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  background-color: #00ABE4;
+  color: #0B2A3C;
+}
+
+.footer-note {
+  color: #B9CFE3;
+  font-size: 14px;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 32px;
+  padding-top: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* "Cookie settings" button in the footer (added by JavaScript, PART 15) */
+.cookie-settings {
+  display: block;
+  margin: 8px auto 0;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Cookie banner fixed at the bottom of the screen (added by JavaScript) */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  background-color: #0B2A3C;
+  color: #FFFFFF;
+  border-top: 4px solid #00ABE4;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(11, 42, 60, 0.35);
+  font-size: 15px;
+}
+
+.cookie-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* On the dark banner, hovered buttons turn white (the normal hover is dark navy) */
+.cookie-banner .btn:hover,
+.cookie-banner .btn:focus {
+  background-color: #FFFFFF;
+  color: #0B2A3C;
+}
+
+/* Decline: white outline, same size as Accept (both choices equally easy) */
+.cookie-decline {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+}
+
+.cookie-banner .btn:focus-visible,
+.cookie-settings:focus-visible {
+  outline: 3px solid #00ABE4;
+  outline-offset: 2px;
+}
+
+
+/* ===== Animations ===== */
+
+/* Slideshow photo zooms in slowly */
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* Label floats up and down */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Cards appear moving up */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Highlighted card pulses */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 171, 228, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(0, 171, 228, 0);
+  }
+}
+
+/* Home: boxes fade up when they scroll into view
+   (JavaScript adds the class "is-visible") */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE FIRST
+   The rules above are written for phones first.
+   The media queries below add the changes for larger screens,
+   from the smallest to the largest (min-width).
+   ========================================================= */
+
+/* ===== Phones (375px and up): bigger logo and logo text ===== */
+@media (min-width: 375px) {
+  .logo {
+    font-size: 22px;
+  }
+
+  .logo-img {
+    height: 36px;
+  }
+}
+
+/* ===== Tablets (768px and up) ===== */
+@media (min-width: 768px) {
+  /* Logo: full size from tablets up */
+  .logo-img {
+    height: 48px;
+  }
+
+
+  /* Menu always visible, in one line (flex-direction: row) */
+  .menu-toggle {
+    display: none;
+  }
+
+  /* From tablet up the <nav> goes back into the header row */
+  header nav {
+    position: static;
+  }
+
+  header nav ul {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    background: none;
+    border-bottom: none;
+    padding: 0;
+    gap: 16px;
+  }
+
+  header nav a {
+    padding: 8px 13px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+  }
+
+  .map-frame iframe {
+    height: 450px;
+  }
+
+  /* 2 columns */
+  .quick-facts,
+  .plan-grid,
+  .cards,
+  .info-grid,
+  .about-gallery,
+  .footer-grid,
+  .choice-list.two-cols,
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Cookie banner: text and buttons in one row */
+  .cookie-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .cookie-buttons {
+    flex-shrink: 0;
+  }
+}
+
+/* ===== Desktop (1024px and up) ===== */
+@media (min-width: 1024px) {
+
+
+  /* 3 or 4 columns */
+  .cards,
+  .info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .quick-facts,
+  .plan-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr 1.4fr 1fr 1fr;
+  }
+}
+
+/* ===== Reduced motion =====
+   Some people turn off animations in their computer settings.
+   For them, nothing moves, fades or zooms. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

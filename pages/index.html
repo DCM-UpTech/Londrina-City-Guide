@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: makes the page responsive on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Analytics 4 (gtag.js). Consent Mode: analytics cookies stay OFF
+       until the visitor clicks "Accept" in the cookie banner (UK GDPR / PECR). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('londrinaCookieConsent'); } catch (e) {}
+    gtag('consent', 'default', {
+      analytics_storage: savedConsent === 'accepted' ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-5MBW9X3YEJ');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5MBW9X3YEJ"></script>
+  <!-- End Google Analytics -->
+
+  <!-- SEO: description, keywords and author of the website -->
+  <meta name="description" content="Londrina City Guide - Discover the Coffee City in Paraná, Brazil. Attractions, parks, culture and more.">
+  <meta name="keywords" content="Londrina, Paraná, Brazil, city guide, Lago Igapó, Metropolitan Cathedral, coffee, travel">
+  <meta name="author" content="Daniel Camargo Moreira">
+  <!-- Open Graph: how the link looks when it is shared -->
+  <meta property="og:title" content="Londrina City Guide: Discover the Coffee City">
+  <meta property="og:description" content="Your local guide to parks, landmarks, food and shopping in Londrina, northern Parana.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Londrina City Guide">
+  <meta property="og:image" content="../media/images/lago-igapo.jpg">
+  <meta property="og:image:alt" content="Londrina skyline reflected in Igapó Lake at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Page title (shown on the browser tab and in Google results) -->
+  <title>Londrina City Guide | Home</title>
+  <!-- Favicon: small logo shown on the browser tab -->
+  <link rel="icon" href="../media/images/favicon.png" type="image/png">
+  <!-- External CSS (one file for all pages) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen reader users jump past the menu -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER: logo and menu (same on every page) -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="../media/images/logo-for-light-bg.webp" alt="" class="logo-img" width="256" height="144">
+        <span class="logo-text">Londrina <span>City Guide</span></span>
+      </a>
+
+      <!-- Button that opens the menu on mobile -->
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <!-- MAIN NAVIGATION: aria-current marks the page you are on; the number shows how many favourites are saved -->
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="favourites.html">Favourites <span id="fav-count">0</span></a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <!-- HERO / SLIDESHOW: JavaScript changes the photo every few seconds; the dots and the Pause button control it -->
+    <section id="hero-slideshow" class="hero" aria-labelledby="hero-title">
+      <!-- data-credit: add each photographer's name here (shown in the caption) -->
+      <div class="hero-slides">
+          <figure class="hero-slide is-active" data-caption="Igapó Lake at sunset" data-credit="© Marcelo | Adobe Stock">
+            <img src="../media/images/lago-igapo.jpg" alt="" fetchpriority="high">
+          </figure>
+          <figure class="hero-slide" data-caption="Igapó Lake and its dam from above" data-credit="© Udomner | Adobe Stock">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="../media/images/igapo-aerial.jpg" alt="">
+          </figure>
+          <figure class="hero-slide" data-caption="Metropolitan Cathedral" data-credit="© Jair | Adobe Stock">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="../media/images/cathedral.jpg" alt="">
+          </figure>
+          <figure class="hero-slide" data-caption="Historical Museum in the old railway station" data-credit="© Josiel Aparecido / Folha de Londrina">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="../media/images/historical-museum.jpg" alt="">
+          </figure>
+          <figure class="hero-slide" data-caption="Zerão amphitheatre" data-credit="© Jair | Adobe Stock">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="../media/images/zerao.jpg" alt="">
+          </figure>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-tag">SOUTHERN BRAZIL • PARANÁ</p>
+        <h1 id="hero-title">Discover Londrina</h1>
+        <p>Your complete guide to the Coffee City: lakes, parks, modernist landmarks and great food in the north of Paraná.</p>
+        <!-- SEARCH: shows suggestions while typing; Enter opens the Attractions page with the results -->
+        <form class="hero-search" role="search" action="attractions.html" method="get">
+          <label for="site-search" class="sr-only">Search attractions</label>
+          <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="site-search" enterkeyhint="search" name="q" placeholder="Search attractions…" autocomplete="off"
+            role="combobox" aria-autocomplete="list" aria-controls="site-search-results" aria-expanded="false">
+          <ul id="site-search-results" class="search-suggestions" hidden></ul>
+        </form>
+      </div>
+
+      <!-- Slideshow / Caption, dots and Pause button (the dots are created by JavaScript) -->
+      <div class="container hero-controls">
+        <p id="hero-caption" class="hero-caption">Lago Igapó at sunset · Photo: © Marcelo | Adobe Stock</p>
+        <div class="hero-dots" role="group" aria-label="Slideshow photos"></div>
+        <button type="button" class="hero-pause" aria-pressed="false">❚❚ Pause</button>
+      </div>
+    </section>
+
+    <!-- WHY VISIT: four quick facts that make Londrina different -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title">Why Visit Londrina</h2>
+        <p class="intro">Four things that make the Coffee City different from other Brazilian cities.</p>
+        <ul class="quick-facts">
+          <li class="reveal"><strong>Built on coffee</strong>Fertile red soil once made it the “World Coffee Capital”.</li>
+          <li class="reveal"><strong>A lake in the city</strong>Igapó Lake is perfect for walks, bikes and sunsets.</li>
+          <li class="reveal"><strong>British roots</strong>“Londrina” means little London, and it shows in the red phone boxes.</li>
+          <li class="reveal"><strong>Forest in town</strong>Arthur Thomas Park and the Botanical Garden protect Atlantic Forest.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURED ATTRACTIONS: each card opens that attraction on the Attractions page -->
+    <section class="section">
+      <div class="container">
+        <h2 id="featured-title">Featured Attractions</h2>
+        <p class="intro">Six of Londrina's best-loved places. Select one to see its details, tips and the map.</p>
+        <div class="cards featured-cards">
+          <article class="card">
+            <figure class="card-image"><img src="../media/images/lago-igapo.jpg" alt="Londrina&#x27;s skyline reflected in Igapó Lake at sunset" width="1600" height="900" loading="lazy">
+            <figcaption class="photo-credit">Photo: © Marcelo | Adobe Stock</figcaption>
+          </figure>
+            <div class="card-content">
+              <span class="category">Parks</span>
+              <h3>Igapó Lake</h3>
+              <p>The city&#x27;s most famous landmark. Ideal for walking, cycling and watching the sunset with the skyline reflected on the water.</p>
+              <a href="attractions.html#lago" class="btn btn-small">View Details</a>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card-image"><img src="../media/images/cathedral.jpg" alt="Aerial view of the Metropolitan Cathedral with its tall stained-glass front and pointed roof" width="1200" height="675" loading="lazy">
+            <figcaption class="photo-credit">Photo: © Jair | Adobe Stock</figcaption>
+          </figure>
+            <div class="card-content">
+              <span class="category">Landmark</span>
+              <h3>Metropolitan Cathedral</h3>
+              <p>Modern architectural landmark in the city centre, dedicated to the Sacred Heart of Jesus, with striking stained glass.</p>
+              <a href="attractions.html#cathedral" class="btn btn-small">View Details</a>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card-image"><img src="../media/images/historical-museum.jpg" alt="The old railway station building, with steep tiled roofs, that houses the Historical Museum" width="1200" height="675" loading="lazy">
+            <figcaption class="photo-credit">Photo: © Josiel Aparecido | Folha de Londrina</figcaption>
+          </figure>
+            <div class="card-content">
+              <span class="category">Culture</span>
+              <h3>Historical Museum of Londrina</h3>
+              <p>Located in the old railway station. Learn about the colonisation and the coffee era that shaped the city.</p>
+              <a href="attractions.html#museum" class="btn btn-small">View Details</a>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card-image"><img src="../media/images/arthur-thomas-lake.jpg" alt="Calm lake surrounded by Atlantic Forest in Arthur Thomas Park" width="1200" height="675" loading="lazy">
+            <figcaption class="photo-credit">Photo: © Daniel Almeida | Adobe Stock</figcaption>
+          </figure>
+            <div class="card-content">
+              <span class="category">Parks</span>
+              <h3>Arthur Thomas Park</h3>
+              <p>The green heart of Londrina – 85 hectares of Atlantic Forest with trails, wildlife and leisure areas.</p>
+              <a href="attractions.html#arthur" class="btn btn-small">View Details</a>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card-image"><img src="../media/images/strassberg.jpg" alt="Strassberg German Delights, a German-style building with painted murals on its front" width="924" height="616" loading="lazy">
+            <figcaption class="photo-credit">Photo: © Disclosure / Archive | G1</figcaption>
+          </figure>
+            <div class="card-content">
+              <span class="category">Food</span>
+              <h3>Strassberg German Delights</h3>
+              <p>German-style café and restaurant known for its cakes, apple strudel and traditional German dishes.</p>
+              <a href="attractions.html#strassberg" class="btn btn-small">View Details</a>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card-image"><img src="../media/images/catuai-shopping.jpg" alt="Entrance of Catuaí Shopping with palm trees and tropical gardens" width="700" height="410" loading="lazy">
+            <figcaption class="photo-credit">Photo: © Disclosure / Archive | Catuaí Shopping (ALLOS)</figcaption>
+          </figure>
+            <div class="card-content">
+              <span class="category">Shopping</span>
+              <h3>Catuaí Shopping</h3>
+              <p>One of the city&#x27;s best-known shopping malls, with a wide range of shops, restaurants and leisure options.</p>
+              <a href="attractions.html#catuai" class="btn btn-small">View Details</a>
+            </div>
+          </article>
+        </div>
+        <p class="section-cta"><a href="attractions.html" class="btn btn-map">See all attractions</a></p>
+      </div>
+    </section>
+
+    <!-- PLAN YOUR TRIP: official links for getting here, where to stay and getting around -->
+    <section class="section plan-section" aria-labelledby="plan-title">
+      <div class="container">
+        <h2 id="plan-title">Plan Your Trip</h2>
+        <p class="intro">Useful official links for getting to Londrina, getting around and finding somewhere to stay.</p>
+        <ul class="plan-grid">
+          <li class="plan-card reveal">
+            <span class="plan-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M12 2.8c.8 0 1.5.7 1.5 1.5V9l7.5 4.5V16l-7.5-2.3v4.1l2 1.5V21L12 20.1 8.5 21v-1.7l2-1.5v-4.1L3 16v-2.5L10.5 9V4.3c0-.8.7-1.5 1.5-1.5z"/></svg></span>
+            <h3>Airport</h3>
+            <p>Londrina–Governador José Richa Airport (LDB) is about 3 km from the city centre, with domestic flights to São Paulo, Campinas and Curitiba.</p>
+            <ul class="plan-links">
+              <li><a href="https://www.ccraeroportos.com.br/londrina-pr/sobre-o-aeroporto" target="_blank" rel="noopener">Airport operator website<span class="sr-only"> (new tab)</span></a></li>
+              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Aeroporto%20de%20Londrina%20Governador%20Jos%C3%A9%20Richa" target="_blank" rel="noopener">Airport on Google Maps<span class="sr-only"> (new tab)</span></a></li>
+            </ul>
+          </li>
+          <li class="plan-card reveal">
+            <span class="plan-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M3 19V5M3 14h18v5M21 14v-1.5A3.5 3.5 0 0 0 17.5 9H11v5"/><circle cx="7" cy="11" r="2"/></svg></span>
+            <h3>Where to Stay</h3>
+            <p>The Centro is close to the cathedral and museums. Gleba Palhano puts you near Lago Igapó, the big shopping malls and many restaurants.</p>
+            <ul class="plan-links">
+              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=hotels%20in%20Centro%2C%20Londrina" target="_blank" rel="noopener">Hotels in the centre<span class="sr-only"> (Google Maps, new tab)</span></a></li>
+              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=hotels%20in%20Gleba%20Palhano%2C%20Londrina" target="_blank" rel="noopener">Hotels in Gleba Palhano<span class="sr-only"> (Google Maps, new tab)</span></a></li>
+            </ul>
+          </li>
+          <li class="plan-card reveal">
+            <span class="plan-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 3v8M16 3v8M7.5 21v-3M16.5 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></svg></span>
+            <h3>Public Transport</h3>
+            <p>CMTU manages the city's buses. Routes, timetables and real-time arrivals are on the MOV Londrina website and app.</p>
+            <ul class="plan-links">
+              <li><a href="https://cmtu.londrina.pr.gov.br/" target="_blank" rel="noopener">CMTU (official)<span class="sr-only"> (new tab)</span></a></li>
+              <li><a href="https://mov1.com.br" target="_blank" rel="noopener">MOV: routes and timetables<span class="sr-only"> (new tab)</span></a></li>
+            </ul>
+          </li>
+          <li class="plan-card reveal">
+            <span class="plan-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+            <h3>Tourism Information</h3>
+            <p>The City Council's website lists events and public services. Paraná's state tourism site covers trips beyond Londrina.</p>
+            <ul class="plan-links">
+              <li><a href="https://www.londrina.pr.gov.br/" target="_blank" rel="noopener">Londrina City Council (official)<span class="sr-only"> (new tab)</span></a></li>
+              <li><a href="https://www.viajeparana.com/" target="_blank" rel="noopener">Viaje Paraná (state tourism)<span class="sr-only"> (new tab)</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: about the guide, contact details and links (same on every page) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer / About: logo, short description and page views (counted by JavaScript) -->
+        <section aria-labelledby="footer-about-index">
+          <div class="footer-logo">
+            <img src="../media/images/logo-for-dark-bg.webp" alt="" width="390" height="220" loading="lazy">
+          </div>
+          <h2 id="footer-about-index" class="footer-title">Londrina City Guide</h2>
+          <p>An independent visitor guide to Londrina, the Coffee City of northern Paraná.</p>
+          <p id="page-views" class="footer-note"></p>
+        </section>
+
+        <!-- Footer / Contact Us (dados fictícios: projeto acadêmico) -->
+        <section aria-labelledby="footer-contact-index">
+          <h2 id="footer-contact-index" class="footer-title">Contact Us</h2>
+          <address>
+            <p>Email: <a href="mailto:hello@londrinacityguide.example">hello@londrinacityguide.example</a></p>
+            <p>Phone: <a href="tel:+447700900461">+44 7700 900461</a></p>
+            <p>Address: Av. Higienópolis, 100 – Centro, Londrina – PR, Brazil</p>
+          </address>
+          <div class="social-links" role="group" aria-label="Social media">
+            <a href="https://www.facebook.com/londrinacityguide" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/londrinacityguide" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://twitter.com/londrinacityguide" target="_blank" rel="noopener">X / Twitter</a>
+          </div>
+          <p class="footer-note">Contact details are fictional (student project).</p>
+        </section>
+
+        <!-- Footer / Useful Links: official websites for visitors -->
+        <nav aria-labelledby="footer-useful-index">
+          <h2 id="footer-useful-index" class="footer-title">Useful Links</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.ccraeroportos.com.br/londrina-pr/sobre-o-aeroporto" target="_blank" rel="noopener">Airport (LDB)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.booking.com/city/br/londrina.html" target="_blank" rel="noopener">Hotels in Londrina<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://mov1.com.br/#inicio" target="_blank" rel="noopener">Public transport (CMTU)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.londrina.pr.gov.br/" target="_blank" rel="noopener">Londrina City Council<span class="sr-only"> (new tab)</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Footer / Quick Links: pages of this website -->
+        <nav aria-labelledby="footer-links-index">
+          <h2 id="footer-links-index" class="footer-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="attractions.html">All attractions</a></li>
+            <li><a href="favourites.html">My favourites</a></li>
+            <li><a href="about.html">About Londrina</a></li>
+            <li><a href="contact.html">Send an enquiry</a></li>
+            <li><a href="about.html#image-credits">Image credits</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Footer / Copyright and student details -->
+      <div class="copyright">
+        <p>&copy; 2026 Londrina City Guide. All rights reserved.</p>
+        <p>CPU4104 Web Development • Daniel Camargo Moreira • ID G1418730</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: one file for all pages (each part only runs on the page that needs it) -->
+  <script src="../js/script.js"></script>
+</body>
+</html>

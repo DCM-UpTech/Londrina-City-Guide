@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: makes the page responsive on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Analytics 4 (gtag.js). Consent Mode: analytics cookies stay OFF
+       until the visitor clicks "Accept" in the cookie banner (UK GDPR / PECR). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('londrinaCookieConsent'); } catch (e) {}
+    gtag('consent', 'default', {
+      analytics_storage: savedConsent === 'accepted' ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-5MBW9X3YEJ');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5MBW9X3YEJ"></script>
+  <!-- End Google Analytics -->
+  <!-- SEO: description, keywords and author of the website -->
+  <meta name="description" content="Planning a trip to Londrina? Send an enquiry and get personalised tips for parks, museums, food and more.">
+  <meta name="keywords" content="Londrina visitor enquiries, contact, travel advice">
+  <meta name="author" content="Daniel Camargo Moreira">
+  <!-- Open Graph: how the link looks when it is shared -->
+  <meta property="og:title" content="Contact | Londrina City Guide">
+  <meta property="og:description" content="Planning a trip to Londrina? Send an enquiry and get personalised tips for parks, museums, food and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Londrina City Guide">
+  <meta property="og:image" content="../media/images/historical-museum.jpg">
+  <meta property="og:image:alt" content="Historical Museum of Londrina in the old railway station">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Page title (shown on the browser tab and in Google results) -->
+  <title>Contact &amp; Visitor Enquiries | Londrina City Guide</title>
+  <!-- Favicon: small logo shown on the browser tab -->
+  <link rel="icon" href="../media/images/favicon.png" type="image/png">
+  <!-- External CSS (one file for all pages) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen reader users jump past the menu -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER: logo and menu (same on every page) -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="../media/images/logo-for-light-bg.webp" alt="" class="logo-img" width="256" height="144">
+        <span class="logo-text">Londrina <span>City Guide</span></span>
+      </a>
+      <!-- Button that opens the menu on mobile -->
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <!-- MAIN NAVIGATION: aria-current marks the page you are on; the number shows how many favourites are saved -->
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="favourites.html">Favourites <span id="fav-count">0</span></a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1>Visitor Enquiries</h1>
+      <p class="intro">Planning a trip to Londrina? Tell us a little about your visit and we will reply with tips. Fields marked * are required.</p>
+
+      <!-- ENQUIRY FORM: novalidate turns off the browser messages, so JavaScript checks each field and shows its own errors -->
+      <form id="enquiry-form" class="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First name *</label>
+            <input type="text" id="first-name" name="first-name" required autocomplete="given-name" aria-describedby="first-name-error">
+            <span id="first-name-error" class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last name *</label>
+            <input type="text" id="last-name" name="last-name" required autocomplete="family-name" aria-describedby="last-name-error">
+            <span id="last-name-error" class="error-msg" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="visitor-email">Email address *</label>
+            <input type="email" id="visitor-email" name="email" required autocomplete="email" aria-describedby="visitor-email-error">
+            <span id="visitor-email-error" class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="visitor-phone">Phone number</label>
+            <input type="tel" id="visitor-phone" name="phone" autocomplete="tel" aria-describedby="phone-required-hint visitor-phone-error">
+            <span id="phone-required-hint" class="field-hint" hidden>Required because you chose to be contacted by phone.</span>
+            <span id="visitor-phone-error" class="error-msg" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Radio buttons: required (one option must be chosen) -->
+        <fieldset id="visited-group" class="form-group" aria-describedby="visited-group-error">
+          <legend>Have you visited Londrina before? *</legend>
+          <div class="choice-list">
+            <label class="choice" for="visited-no"><input type="radio" id="visited-no" name="visited" value="no"> No, this will be my first visit</label>
+            <label class="choice" for="visited-yes"><input type="radio" id="visited-yes" name="visited" value="yes"> Yes, I have been before</label>
+            <label class="choice" for="visited-local"><input type="radio" id="visited-local" name="visited" value="local"> I live in Londrina</label>
+          </div>
+          <span id="visited-group-error" class="error-msg" aria-live="polite"></span>
+        </fieldset>
+
+        <div id="visited-details" class="form-group" hidden>
+          <label for="places-visited">Which places did you visit last time?</label>
+          <input type="text" id="places-visited" name="places-visited" aria-describedby="places-hint">
+          <span id="places-hint" class="field-hint">We will suggest something new for your next trip.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="travel-month">When are you planning to travel?</label>
+            <input type="month" id="travel-month" name="travel-month" aria-describedby="travel-month-error">
+            <span id="travel-month-error" class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="travel-group">Who are you travelling with?</label>
+            <select id="travel-group" name="travel-group">
+              <option value="solo">On my own</option>
+              <option value="couple">With a partner</option>
+              <option value="family">Family with children</option>
+              <option value="friends">Group of friends</option>
+              <option value="business">Business trip</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Checkboxes: at least one interest must be ticked -->
+        <fieldset id="interests-group" class="form-group" aria-describedby="interests-group-error">
+          <legend>What are you interested in? *</legend>
+          <div class="choice-list two-cols">
+            <label class="choice" for="int-parks"><input type="checkbox" id="int-parks" name="interests" value="parks"> Parks &amp; nature</label>
+            <label class="choice" for="int-landmarks"><input type="checkbox" id="int-landmarks" name="interests" value="landmarks"> Landmarks &amp; architecture</label>
+            <label class="choice" for="int-culture"><input type="checkbox" id="int-culture" name="interests" value="culture"> Museums &amp; culture</label>
+            <label class="choice" for="int-food"><input type="checkbox" id="int-food" name="interests" value="food"> Food &amp; drink</label>
+            <label class="choice" for="int-shopping"><input type="checkbox" id="int-shopping" name="interests" value="shopping"> Shopping</label>
+            <label class="choice" for="int-coffee"><input type="checkbox" id="int-coffee" name="interests" value="coffee"> Coffee heritage &amp; history</label>
+          </div>
+          <span id="interests-group-error" class="error-msg" aria-live="polite"></span>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="enquiry-type">What is your enquiry about?</label>
+          <select id="enquiry-type" name="enquiry-type">
+            <option value="itinerary">Help planning an itinerary</option>
+            <option value="general">General travel advice</option>
+            <option value="accessibility">Accessibility information</option>
+            <option value="group">Group or school visit</option>
+            <option value="feedback">Feedback about this guide</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <!-- Message: the counter below shows how many characters are left (max. 500) -->
+          <label for="visitor-message">Your message *</label>
+          <textarea id="visitor-message" name="message" rows="5" maxlength="500" required aria-describedby="message-counter visitor-message-error"></textarea>
+          <span id="message-counter" class="char-counter" aria-live="polite"></span>
+          <span id="visitor-message-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <!-- Reply method: choosing "phone" makes the phone number required -->
+        <fieldset class="form-group">
+          <legend>How should we reply?</legend>
+          <div class="choice-list two-cols">
+            <label class="choice" for="reply-email"><input type="radio" id="reply-email" name="contact-method" value="email" checked> By email</label>
+            <label class="choice" for="reply-phone"><input type="radio" id="reply-phone" name="contact-method" value="phone"> By phone</label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label class="choice" for="newsletter"><input type="checkbox" id="newsletter" name="newsletter"> Send me the monthly "What's on in Londrina" email</label>
+        </div>
+
+        <div class="form-group">
+          <label class="choice" for="consent"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"> I agree to be contacted about this enquiry *</label>
+          <span id="consent-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn">Send Enquiry</button>
+        <!-- FEEDBACK: JavaScript shows the success message or a summary of the errors here -->
+        <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER: about the guide, contact details and links (same on every page) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer / About: logo, short description and page views (counted by JavaScript) -->
+        <section aria-labelledby="footer-about-contact">
+          <div class="footer-logo">
+            <img src="../media/images/logo-for-dark-bg.webp" alt="" width="390" height="220" loading="lazy">
+          </div>
+          <h2 id="footer-about-contact" class="footer-title">Londrina City Guide</h2>
+          <p>An independent visitor guide to Londrina, the Coffee City of northern Paraná.</p>
+          <p id="page-views" class="footer-note"></p>
+        </section>
+
+        <!-- Footer / Contact Us (dados fictícios: projeto acadêmico) -->
+        <section aria-labelledby="footer-contact-contact">
+          <h2 id="footer-contact-contact" class="footer-title">Contact Us</h2>
+          <address>
+            <p>Email: <a href="mailto:hello@londrinacityguide.example">hello@londrinacityguide.example</a></p>
+            <p>Phone: <a href="tel:+447700900461">+44 7700 900461</a></p>
+            <p>Address: Av. Higienópolis, 100 – Centro, Londrina – PR, Brazil</p>
+          </address>
+          <div class="social-links" role="group" aria-label="Social media">
+            <a href="https://www.facebook.com/londrinacityguide" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/londrinacityguide" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://twitter.com/londrinacityguide" target="_blank" rel="noopener">X / Twitter</a>
+          </div>
+          <p class="footer-note">Contact details are fictional (student project).</p>
+        </section>
+
+        <!-- Footer / Useful Links: official websites for visitors -->
+        <nav aria-labelledby="footer-useful-contact">
+          <h2 id="footer-useful-contact" class="footer-title">Useful Links</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.ccraeroportos.com.br/londrina-pr/sobre-o-aeroporto" target="_blank" rel="noopener">Airport (LDB)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.booking.com/city/br/londrina.html" target="_blank" rel="noopener">Hotels in Londrina<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://cmtu.londrina.pr.gov.br/" target="_blank" rel="noopener">Public transport (CMTU)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.londrina.pr.gov.br/" target="_blank" rel="noopener">Londrina City Council<span class="sr-only"> (new tab)</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Footer / Quick Links: pages of this website -->
+        <nav aria-labelledby="footer-links-contact">
+          <h2 id="footer-links-contact" class="footer-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="attractions.html">All attractions</a></li>
+            <li><a href="favourites.html">My favourites</a></li>
+            <li><a href="about.html">About Londrina</a></li>
+            <li><a href="contact.html">Send an enquiry</a></li>
+            <li><a href="about.html#image-credits">Image credits</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Footer / Copyright and student details -->
+      <div class="copyright">
+        <p>&copy; 2026 Londrina City Guide. All rights reserved.</p>
+        <p>CPU4104 Web Development • Daniel Camargo Moreira • ID G1418730</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: one file for all pages (each part only runs on the page that needs it) -->
+  <script src="../js/script.js"></script>
+</body>
+</html>

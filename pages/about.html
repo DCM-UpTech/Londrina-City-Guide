@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: makes the page responsive on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Analytics 4 (gtag.js). Consent Mode: analytics cookies stay OFF
+       until the visitor clicks "Accept" in the cookie banner (UK GDPR / PECR). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('londrinaCookieConsent'); } catch (e) {}
+    gtag('consent', 'default', {
+      analytics_storage: savedConsent === 'accepted' ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-5MBW9X3YEJ');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5MBW9X3YEJ"></script>
+  <!-- End Google Analytics -->
+  <!-- SEO: description, keywords and author of the website -->
+  <meta name="description" content="Learn what makes Londrina distinctive: British roots, coffee heritage, Lago Igapó, modernist architecture and a multicultural spirit.">
+  <meta name="keywords" content="Londrina history, Coffee City, British roots, Paraná, Brazil">
+  <meta name="author" content="Daniel Camargo Moreira">
+  <!-- Open Graph: how the link looks when it is shared -->
+  <meta property="og:title" content="About Londrina | Londrina City Guide">
+  <meta property="og:description" content="Learn what makes Londrina distinctive: British roots, coffee heritage, Lago Igapó, modernist architecture and a multicultural spirit.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Londrina City Guide">
+  <meta property="og:image" content="../media/images/pexels-gaion-32099131.jpg">
+  <meta property="og:image:alt" content="Aerial view of modern skyscrapers in Londrina">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Page title (shown on the browser tab and in Google results) -->
+  <title>About Londrina | City Guide</title>
+  <!-- Favicon: small logo shown on the browser tab -->
+  <link rel="icon" href="../media/images/favicon.png" type="image/png">
+  <!-- External CSS (one file for all pages) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen reader users jump past the menu -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER: logo and menu (same on every page) -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="../media/images/logo-for-light-bg.webp" alt="" class="logo-img" width="256" height="144">
+        <span class="logo-text">Londrina <span>City Guide</span></span>
+      </a>
+      <!-- Button that opens the menu on mobile -->
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <!-- MAIN NAVIGATION: aria-current marks the page you are on; the number shows how many favourites are saved -->
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="favourites.html">Favourites <span id="fav-count">0</span></a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1>What Makes Londrina Distinctive</h1>
+      <p class="intro">Founded in 1934 in the north of Paraná, Londrina grew from a planned frontier town into one of southern Brazil's largest inland cities, known for coffee, green spaces and modern architecture.</p>
+
+      <!-- BANNER: photo of the city with caption and photo credit -->
+      <figure class="about-banner">
+        <div class="card-image"><img src="../media/images/pexels-gaion-32099131.jpg" alt="Londrina's high-rise skyline reflected in a lake surrounded by trees" width="1600" height="900"></div>
+        <figcaption>Aerial view of the modern skyscrapers in Londrina, Brazil, under clear blue skies. <small class="credit-line">Photo: © Rodolfo Gaion | Pexels</small></figcaption>
+      </figure>
+
+      <!-- WHAT MAKES LONDRINA DISTINCTIVE: six short facts about the city -->
+      <div class="info-grid">
+        <article class="info-box">
+          <h2>A Planned City with British Roots</h2>
+          <p>Londrina was laid out by the British-funded Companhia de Terras Norte do Paraná. Its name means “little London”, a link still echoed by the red telephone boxes on the Calçadão.</p>
+        </article>
+
+        <article class="info-box">
+          <h2>The Coffee Capital</h2>
+          <p>The region's fertile red soil (<em lang="pt">terra roxa</em>) attracted coffee planters, and by the 1940s Londrina was known as the “World Coffee Capital”.</p>
+        </article>
+
+        <article class="info-box">
+          <h2>Built Around the Railway</h2>
+          <p>The first train reached Londrina in 1935. The later station building, with its steep tiled roofs, now houses the Historical Museum.</p>
+        </article>
+
+        <article class="info-box">
+          <h2>A Lake in the Heart of the City</h2>
+          <p>Lago Igapó, an artificial lake formed by damming the Cambé stream, is the city's favourite place to walk, cycle and watch the sunset over the Gleba Palhano skyline.</p>
+        </article>
+
+        <article class="info-box">
+          <h2>Modernist Architecture</h2>
+          <p>The former bus station designed by Vilanova Artigas, now the Art Museum, was the first building in northern Paraná to be listed as national heritage.</p>
+        </article>
+
+        <article class="info-box">
+          <h2>A Multicultural University City</h2>
+          <p>Japanese, Italian, German and other immigrant families helped build the city, and the State University of Londrina (UEL) keeps it young and lively.</p>
+        </article>
+      </div>
+
+      <!-- GALLERY: two more photos with captions and credits -->
+      <div class="about-gallery">
+        <figure>
+          <div class="card-image"><img src="../media/images/city-centre.jpg" alt="Aerial view of central Londrina with the Metropolitan Cathedral surrounded by trees and tall buildings" loading="lazy" width="1200" height="675"></div>
+          <figcaption>Central Londrina, with the Metropolitan Cathedral at its heart. <small class="credit-line">Photo: © Jair | Adobe Stock</small></figcaption>
+        </figure>
+        <figure>
+          <div class="card-image"><img src="../media/images/coffee.jpg" alt="Branches of a coffee plant heavy with red and green coffee cherries" loading="lazy" width="1200" height="800"></div>
+          <figcaption>Coffee shaped the city's early growth and gave Londrina its nickname, the “Coffee City”. <small class="credit-line">Photo: © Freepik | Bank of Images</small></figcaption>
+        </figure>
+      </div>
+
+      <!-- IMAGE CREDITS: author and source of every photo used on the website -->
+      <section id="image-credits" class="credits-section" aria-labelledby="credits-title">
+        <h2 id="credits-title">Image Credits</h2>
+        <p class="intro">All photographs belong to their authors and are used for this non-commercial student project.</p>
+        <div class="table-scroll">
+          <table class="credits-table">
+            <caption class="sr-only">Photographs used on this website, with author and source</caption>
+            <thead>
+              <tr>
+                <th scope="col">Image</th>
+                <th scope="col">Used on</th>
+                <th scope="col">Author</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lago Igapó skyline at sunset</td>
+                <td>Home banner, Home, Attractions</td>
+                <td>Marcelo</td>
+                <td>Adobe Stock (ID 468946918)</td>
+              </tr>
+              <tr>
+                <td>Metropolitan Cathedral</td>
+                <td>Home, Attractions</td>
+                <td>Jair</td>
+                <td>Adobe Stock (ID 1950245954)</td>
+              </tr>
+              <tr>
+                <td>Modern skyscrapers in Londrina</td>
+                <td>About</td>
+                <td>Rodolfo Gaion</td>
+                <td>Pexels</td>
+              </tr>
+              <tr>
+                <td>Zerão amphitheatre</td>
+                <td>Attractions</td>
+                <td>Celso Felizardo</td>
+                <td>Folha de Londrina</td>
+              </tr>
+              <tr>
+                <td>Historical Museum (old railway station)</td>
+                <td>Home, Attractions</td>
+                <td>Josiel Aparecido</td>
+                <td>Folha de Londrina</td>
+              </tr>
+              <tr>
+                <td>Art Museum</td>
+                <td>Attractions</td>
+                <td>Vivian Honorato / Arquivo</td>
+                <td>Blog Londrina (Prefeitura de Londrina)</td>
+              </tr>
+              <tr>
+                <td>Arthur Thomas Park lake</td>
+                <td>Home, Attractions</td>
+                <td>Daniel Almeida</td>
+                <td>Adobe Stock (ID 508681499)</td>
+              </tr>
+              <tr>
+                <td>Arthur Thomas Park entrance</td>
+                <td>Attractions (details)</td>
+                <td>Disclosure / Archive</td>
+                <td>Prefeitura de Londrina</td>
+              </tr>
+              <tr>
+                <td>Botanical Garden</td>
+                <td>Attractions</td>
+                <td>Alexandre Lima</td>
+                <td>Blog Cidade Oferta / Divulgação</td>
+              </tr>
+              <tr>
+                <td>Strassberg German Delights</td>
+                <td>Home, Attractions</td>
+                <td>Disclosure / Archive</td>
+                <td>G1</td>
+              </tr>
+              <tr>
+                <td>O Casarão Restaurant</td>
+                <td>Attractions</td>
+                <td>Visitor</td>
+                <td>Google Maps</td>
+              </tr>
+              <tr>
+                <td>Boussolé Rooftop restaurant</td>
+                <td>Attractions</td>
+                <td>Disclosure / Archive</td>
+                <td>Tripadvisor Oficial</td>
+              </tr>
+              <tr>
+                <td>Catuaí Shopping</td>
+                <td>Home, Attractions</td>
+                <td>Disclosure / Archive</td>
+                <td>Catuaí Shopping Londrina (ALLOS)</td>
+              </tr>
+              <tr>
+                <td>Boulevard Londrina Shopping</td>
+                <td>Attractions</td>
+                <td>Disclosure / Archive</td>
+                <td>Portal o Bonde</td>
+              </tr>
+              <tr>
+                <td>Aurora Shopping</td>
+                <td>Attractions</td>
+                <td>Gabriel Teixeira</td>
+                <td>STUDIOOMDA</td>
+              </tr>
+              <tr>
+                <td>Igapó Lake and dam (aerial)</td>
+                <td>Home slideshow</td>
+                <td>Udomner</td>
+                <td>Adobe Stock (ID 1950246068)</td>
+              </tr>
+              <tr>
+                <td>Londrina skyline over the lake</td>
+                <td>About</td>
+                <td>Udomner</td>
+                <td>Adobe Stock (ID 903501449)</td>
+              </tr>
+              <tr>
+                <td>Calçadão, Avenida Paraná</td>
+                <td>Attractions</td>
+                <td>Wilson Grandi (@wilsongrandi)</td>
+                <td>Instagram</td>
+              </tr>
+              <tr>
+                <td>Coffee plant</td>
+                <td>About</td>
+                <td>Freepik / Bank of Images</td>
+                <td>Freepik </td>
+              </tr>
+              <tr>
+                <td>Londrina City Guide logo</td>
+                <td>Header, Footer</td>
+                <td>AI-generated with Google Gemini (“Nano Banana”)</td>
+                <td>Google Gemini</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER: about the guide, contact details and links (same on every page) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer / About: logo, short description and page views (counted by JavaScript) -->
+        <section aria-labelledby="footer-about-about">
+          <div class="footer-logo">
+            <img src="../media/images/logo-for-dark-bg.webp" alt="" width="390" height="220" loading="lazy">
+          </div>
+          <h2 id="footer-about-about" class="footer-title">Londrina City Guide</h2>
+          <p>An independent visitor guide to Londrina, the Coffee City of northern Paraná.</p>
+          <p id="page-views" class="footer-note"></p>
+        </section>
+
+        <!-- Footer / Contact Us (dados fictícios: projeto acadêmico) -->
+        <section aria-labelledby="footer-contact-about">
+          <h2 id="footer-contact-about" class="footer-title">Contact Us</h2>
+          <address>
+            <p>Email: <a href="mailto:hello@londrinacityguide.example">hello@londrinacityguide.example</a></p>
+            <p>Phone: <a href="tel:+447700900461">+44 7700 900461</a></p>
+            <p>Address: Av. Higienópolis, 100 – Centro, Londrina – PR, Brazil</p>
+          </address>
+          <div class="social-links" role="group" aria-label="Social media">
+            <a href="https://www.facebook.com/londrinacityguide" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/londrinacityguide" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://twitter.com/londrinacityguide" target="_blank" rel="noopener">X / Twitter</a>
+          </div>
+          <p class="footer-note">Contact details are fictional (student project).</p>
+        </section>
+
+        <!-- Footer / Useful Links: official websites for visitors -->
+        <nav aria-labelledby="footer-useful-about">
+          <h2 id="footer-useful-about" class="footer-title">Useful Links</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.ccraeroportos.com.br/londrina-pr/sobre-o-aeroporto" target="_blank" rel="noopener">Airport (LDB)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.booking.com/city/br/londrina.html" target="_blank" rel="noopener">Hotels in Londrina<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://cmtu.londrina.pr.gov.br/" target="_blank" rel="noopener">Public transport (CMTU)<span class="sr-only"> (new tab)</span></a></li>
+            <li><a href="https://www.londrina.pr.gov.br/" target="_blank" rel="noopener">Londrina City Council<span class="sr-only"> (new tab)</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Footer / Quick Links: pages of this website -->
+        <nav aria-labelledby="footer-links-about">
+          <h2 id="footer-links-about" class="footer-title">Quick Links</h2>
+          <ul class="footer-links">
+            <li><a href="attractions.html">All attractions</a></li>
+            <li><a href="favourites.html">My favourites</a></li>
+            <li><a href="about.html">About Londrina</a></li>
+            <li><a href="contact.html">Send an enquiry</a></li>
+            <li><a href="about.html#image-credits">Image credits</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Footer / Copyright and student details -->
+      <div class="copyright">
+        <p>&copy; 2026 Londrina City Guide. All rights reserved.</p>
+        <p>CPU4104 Web Development • Daniel Camargo Moreira • ID G1418730</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: one file for all pages (each part only runs on the page that needs it) -->
+  <script src="../js/script.js"></script>
+</body>
+</html>
